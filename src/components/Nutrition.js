@@ -229,6 +229,133 @@ function ConfirmationModal({ foods, setFoods, onClose, onSave, saving }) {
   )
 }
 
+function RestaurantImport({ onImported }) {
+  const [restaurantName, setRestaurantName] = useState('')
+  const [sourceType, setSourceType] = useState('pdf')
+  const [file, setFile] = useState(null)
+  const [sourceUrl, setSourceUrl] = useState('')
+  const [storagePath, setStoragePath] = useState('')
+  const [items, setItems] = useState([])
+  const [selected, setSelected] = useState(new Set())
+  const [warnings, setWarnings] = useState([])
+  const [filter, setFilter] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const complete = item => item.name && [item.calories, item.protein, item.carbs, item.fat].every(value => value != null && Number.isFinite(Number(value)))
+
+  const analyze = async () => {
+    if (!restaurantName.trim()) { setError('Enter the restaurant name.'); return }
+    if (sourceType === 'pdf' && !file) { setError('Choose the restaurant nutrition PDF.'); return }
+    if (sourceType === 'url' && !sourceUrl.trim()) { setError('Paste the restaurant nutrition-guide link.'); return }
+    if (file && file.size > 20 * 1024 * 1024) { setError('The PDF must be 20 MB or smaller.'); return }
+
+    setBusy(true); setError(''); setItems([]); setWarnings([])
+    let uploadedPath = ''
+    try {
+      const headers = await authHeaders()
+      let fileUrl = ''
+      let nextStoragePath = ''
+      if (sourceType === 'pdf') {
+        const { data: auth } = await supabase.auth.getUser()
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-100)
+        nextStoragePath = `${auth.user.id}/${crypto.randomUUID()}-${safeName}`
+        uploadedPath = nextStoragePath
+        const { error: uploadError } = await supabase.storage.from('restaurant-menus').upload(nextStoragePath, file, { contentType: 'application/pdf' })
+        if (uploadError) throw uploadError
+        const { data: signed, error: signedError } = await supabase.storage.from('restaurant-menus').createSignedUrl(nextStoragePath, 600)
+        if (signedError) throw signedError
+        fileUrl = signed.signedUrl
+        setStoragePath(nextStoragePath)
+      }
+      const response = await fetch('/api/restaurant-menu-import', {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ restaurantName: restaurantName.trim(), fileUrl, sourceUrl: sourceType === 'url' ? sourceUrl.trim() : '', filename: file?.name })
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || 'Restaurant menu analysis failed.')
+      const extracted = data.items || []
+      setItems(extracted)
+      setWarnings(data.warnings || [])
+      setSelected(new Set(extracted.map((item, index) => complete(item) ? index : null).filter(index => index != null)))
+    } catch (err) {
+      if (uploadedPath) await supabase.storage.from('restaurant-menus').remove([uploadedPath])
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const importMenu = async () => {
+    const chosen = items.filter((item, index) => selected.has(index) && complete(item))
+    if (!chosen.length) { setError('Select at least one complete menu item.'); return }
+    setBusy(true); setError('')
+    try {
+      const { data: auth } = await supabase.auth.getUser()
+      const { data: existing } = await supabase.from('restaurant_sources').select('id').ilike('restaurant_name', restaurantName.trim()).limit(1)
+      if (existing?.length) throw new Error(`${restaurantName.trim()} is already in the Restaurant Library.`)
+      const { data: source, error: sourceError } = await supabase.from('restaurant_sources').insert({
+        restaurant_name: restaurantName.trim(),
+        source_type: sourceType,
+        source_name: sourceType === 'pdf' ? file.name : sourceUrl.trim(),
+        source_url: sourceType === 'url' ? sourceUrl.trim() : null,
+        storage_path: storagePath || null,
+        uploaded_by: auth.user.id
+      }).select('id').single()
+      if (sourceError) throw sourceError
+      const rows = chosen.map(item => ({
+        source_id: source.id,
+        restaurant_name: restaurantName.trim(),
+        food_name: item.name.trim(),
+        serving_amount: num(item.serving_amount) || 1,
+        serving_unit: item.serving_unit || 'serving',
+        serving_label: item.serving_label || null,
+        calories: num(item.calories), protein: num(item.protein), carbs: num(item.carbs), fat: num(item.fat),
+        created_by: auth.user.id
+      }))
+      const { error: foodError } = await supabase.from('restaurant_foods').insert(rows)
+      if (foodError) {
+        await supabase.from('restaurant_sources').delete().eq('id', source.id)
+        throw foodError
+      }
+      onImported(restaurantName.trim(), rows.length)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const visibleItems = items.map((item, index) => ({ item, index })).filter(({ item }) => item.name?.toLowerCase().includes(filter.toLowerCase()))
+
+  return <div className="nutrition-restaurant-import">
+    <div className="field"><label>Restaurant name</label><input value={restaurantName} onChange={event => setRestaurantName(event.target.value)} placeholder="Chipotle" /></div>
+    <div className="nutrition-source-tabs">
+      <button className={sourceType === 'pdf' ? 'active' : ''} onClick={() => setSourceType('pdf')}>Upload PDF</button>
+      <button className={sourceType === 'url' ? 'active' : ''} onClick={() => setSourceType('url')}>Paste Website Link</button>
+    </div>
+    {sourceType === 'pdf'
+      ? <label className="nutrition-pdf-picker"><strong>{file?.name || 'Choose nutrition PDF'}</strong><small>Official restaurant guide, up to 20 MB</small><input type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] || null)} /></label>
+      : <div className="field"><label>Official nutrition-guide URL</label><input type="url" value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="https://restaurant.com/nutrition" /></div>}
+    {error && <div className="auth-error">{error}</div>}
+    {!items.length && <button className="btn-primary" disabled={busy} onClick={analyze}>{busy ? 'Reading Menu...' : 'Read Nutrition Guide'}</button>}
+    {!!items.length && <>
+      <div className="nutrition-import-summary"><strong>{items.length} items found</strong><small>{selected.size} complete items selected</small></div>
+      {warnings.map((warning, index) => <div className="nutrition-estimate-warning" key={index}>{warning}</div>)}
+      <input className="nutrition-import-filter" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Filter menu items..." />
+      <div className="nutrition-import-items">
+        {visibleItems.map(({ item, index }) => <label className={!complete(item) ? 'incomplete' : ''} key={`${item.name}-${index}`}>
+          <input type="checkbox" disabled={!complete(item)} checked={selected.has(index)} onChange={() => setSelected(current => { const next = new Set(current); next.has(index) ? next.delete(index) : next.add(index); return next })} />
+          <span><strong>{item.name}</strong><small>{item.serving_label || `${item.serving_amount || 1} ${item.serving_unit || 'serving'}`}</small></span>
+          <em>{complete(item) ? `${rounded(item.calories)} cal · ${oneDecimal(item.protein)}P · ${oneDecimal(item.carbs)}C · ${oneDecimal(item.fat)}F` : 'Missing nutrition'}</em>
+        </label>)}
+      </div>
+      <button className="btn-primary" disabled={busy || !selected.size} onClick={importMenu}>{busy ? 'Importing...' : `Import ${selected.size} Menu Items`}</button>
+    </>}
+  </div>
+}
+
 function AddFoodModal({ onClose, onConfirm }) {
   const [mode, setMode] = useState('frequent')
   const [manual, setManual] = useState({ ...EMPTY_FOOD, meal: 'Meal' })
@@ -238,6 +365,7 @@ function AddFoodModal({ onClose, onConfirm }) {
   const [frequentLoading, setFrequentLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [scannerActive, setScannerActive] = useState(false)
   const videoRef = useRef(null)
   const controlsRef = useRef(null)
@@ -283,6 +411,11 @@ function AddFoodModal({ onClose, onConfirm }) {
   const search = event => {
     event.preventDefault()
     lookup(`/api/food-lookup?q=${encodeURIComponent(query)}`)
+  }
+
+  const restaurantImported = async (name, count) => {
+    setMode('search'); setQuery(name); setNotice(`${count} ${name} menu items are now searchable for everyone.`)
+    await lookup(`/api/food-lookup?q=${encodeURIComponent(name)}`)
   }
 
   const chooseSearchFood = food => onConfirm([foodDraft({ ...food, food_name: [food.brand, food.name].filter(Boolean).join(' '), source: 'search', meal: 'Meal' })])
@@ -339,6 +472,7 @@ function AddFoodModal({ onClose, onConfirm }) {
           </div>
           {!['choices', 'frequent'].includes(mode) && <button className="nutrition-back" onClick={() => { controlsRef.current?.stop(); setMode('choices'); setScannerActive(false); setError('') }}>‹ Add New options</button>}
           {error && <div className="auth-error">{error}</div>}
+          {notice && <div className="nutrition-import-notice">{notice}</div>}
           {busy && <div className="nutrition-analyzing">Analyzing...</div>}
 
           {mode === 'frequent' && <div className="nutrition-frequent-list">
@@ -359,7 +493,10 @@ function AddFoodModal({ onClose, onConfirm }) {
             <label><span>▣</span><strong>Upload Photo of Meal</strong><small>Get an editable AI estimate</small><input type="file" accept="image/*" capture="environment" onChange={photoSelected} /></label>
             <button onClick={() => setMode('search')}><span>⌕</span><strong>Search / Enter Food</strong><small>Search USDA and packaged foods</small></button>
             <button onClick={() => setMode('barcode')}><span>▥</span><strong>Scan Barcode</strong><small>Look up a packaged food</small></button>
+            <button onClick={() => setMode('restaurant')}><span>≡</span><strong>Import Restaurant Menu</strong><small>Upload a nutrition PDF or official website</small></button>
           </div>}
+
+          {mode === 'restaurant' && <RestaurantImport onImported={restaurantImported} />}
 
           {mode === 'manual' && <div>
             <div className="field"><label>Food name</label><input value={manual.food_name} onChange={event => setManual({ ...manual, food_name: event.target.value })} placeholder="Chicken breast" /></div>
@@ -398,18 +535,21 @@ function CoachNutrition({ user }) {
   const [selectedId, setSelectedId] = useState('')
   const [target, setTarget] = useState(EMPTY_TARGET)
   const [completed, setCompleted] = useState([])
+  const [restaurantSources, setRestaurantSources] = useState([])
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
 
   useEffect(() => {
     Promise.all([
       supabase.from('profiles').select('id, name, email, role, membership_type').order('name'),
-      supabase.from('nutrition_diary_days').select('athlete_id, log_date, completed_at, profiles(name)').not('completed_at', 'is', null).order('completed_at', { ascending: false }).limit(30)
-    ]).then(([profiles, diaries]) => {
+      supabase.from('nutrition_diary_days').select('athlete_id, log_date, completed_at, profiles(name)').not('completed_at', 'is', null).order('completed_at', { ascending: false }).limit(30),
+      supabase.from('restaurant_sources').select('id, restaurant_name, source_type, storage_path, created_at, restaurant_foods(count)').order('restaurant_name')
+    ]).then(([profiles, diaries, restaurants]) => {
       const eligibleProfiles = (profiles.data || []).filter(profile => profile.role === 'coach' || isPaidMember(profile))
       setAthletes(eligibleProfiles)
       setSelectedId(eligibleProfiles.find(profile => profile.id === user.id)?.id || eligibleProfiles[0]?.id || '')
       setCompleted(diaries.data || [])
+      setRestaurantSources(restaurants.data || [])
     })
   }, [user.id])
 
@@ -431,6 +571,15 @@ function CoachNutrition({ user }) {
     setMessage(error ? error.message : 'Targets saved.')
   }
 
+  const removeRestaurant = async restaurant => {
+    if (!window.confirm(`Remove ${restaurant.restaurant_name} and all of its imported menu items?`)) return
+    const { error } = await supabase.from('restaurant_sources').delete().eq('id', restaurant.id)
+    if (error) { setMessage(error.message); return }
+    if (restaurant.storage_path) await supabase.storage.from('restaurant-menus').remove([restaurant.storage_path])
+    setRestaurantSources(current => current.filter(item => item.id !== restaurant.id))
+    setMessage(`${restaurant.restaurant_name} removed.`)
+  }
+
   return <div>
     <div className="panel nutrition-coach-targets">
       <div className="panel-title">Athlete Targets</div>
@@ -447,6 +596,13 @@ function CoachNutrition({ user }) {
     <div className="panel">
       <div className="panel-title">Recently Closed Diaries</div>
       {completed.length ? completed.map(day => <div className="nutrition-closed-row" key={`${day.athlete_id}-${day.log_date}`}><strong>{day.profiles?.name || 'Athlete'}</strong><span>{dateLabel(day.log_date)}</span></div>) : <div className="no-data">No athletes have closed a diary yet.</div>}
+    </div>
+    <div className="panel">
+      <div className="panel-title">Restaurant Library</div>
+      {restaurantSources.length ? restaurantSources.map(restaurant => <div className="nutrition-restaurant-row" key={restaurant.id}>
+        <div><strong>{restaurant.restaurant_name}</strong><small>{restaurant.restaurant_foods?.[0]?.count || 0} items · {restaurant.source_type === 'pdf' ? 'PDF' : 'Website'}</small></div>
+        <button className="btn-rm" onClick={() => removeRestaurant(restaurant)} aria-label={`Remove ${restaurant.restaurant_name}`}>×</button>
+      </div>) : <div className="no-data">No restaurant menus have been imported yet.</div>}
     </div>
   </div>
 }
@@ -615,6 +771,10 @@ export default function Nutrition({ user, profile }) {
     `}</style>
     <style>{`
       .nutrition-own-goals{margin-top:14px}.nutrition-own-goals summary{cursor:pointer;font-family:'Cinzel',serif;color:var(--gold-light);font-size:16px}.nutrition-own-goals[open] summary{margin-bottom:8px}.nutrition-own-goals .btn-primary{max-width:260px}
+      .nutrition-source-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.nutrition-source-tabs button{border:1px solid var(--border);background:rgba(255,248,236,.04);color:var(--charcoal-light);padding:10px;cursor:pointer}.nutrition-source-tabs button.active{border-color:var(--gold);color:var(--gold-light);background:rgba(215,184,111,.1)}
+      .nutrition-pdf-picker{display:block;border:1px dashed var(--gold-dark);padding:18px;text-align:center;color:var(--bone);cursor:pointer;margin-bottom:14px}.nutrition-pdf-picker strong,.nutrition-pdf-picker small{display:block}.nutrition-pdf-picker small{color:var(--charcoal-light);margin-top:4px}.nutrition-pdf-picker input{display:none}
+      .nutrition-import-summary{display:flex;justify-content:space-between;gap:12px;margin:16px 0 10px;color:var(--gold-light)}.nutrition-import-summary small{color:var(--charcoal-light)}.nutrition-import-filter{width:100%;background:rgba(255,248,236,.12);border:1px solid var(--border-strong);color:var(--bone);font-size:16px;padding:10px;margin:10px 0}.nutrition-import-items{max-height:45vh;overflow:auto;display:grid;gap:6px;margin-bottom:14px}.nutrition-import-items label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;border:1px solid var(--border);padding:10px;color:var(--bone);cursor:pointer}.nutrition-import-items label.incomplete{opacity:.55;cursor:default}.nutrition-import-items strong,.nutrition-import-items small{display:block}.nutrition-import-items small{color:var(--charcoal-light);margin-top:2px}.nutrition-import-items em{font-style:normal;color:var(--gold-light);font-size:12px;text-align:right}.nutrition-import-notice{border:1px solid var(--moss-light);background:rgba(130,144,106,.16);color:var(--bone);padding:10px;margin-bottom:12px}
+      .nutrition-restaurant-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}.nutrition-restaurant-row:last-child{border-bottom:0}.nutrition-restaurant-row strong,.nutrition-restaurant-row small{display:block}.nutrition-restaurant-row strong{color:var(--bone)}.nutrition-restaurant-row small{color:var(--charcoal-light);margin-top:3px}
       .nutrition-add-tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px;border-bottom:1px solid var(--border)}
       .nutrition-add-tabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--charcoal-light);padding:11px 8px;font-family:'Cinzel',serif;font-size:14px;cursor:pointer}
       .nutrition-add-tabs button.active{border-bottom-color:var(--gold);color:var(--gold-light)}
@@ -625,6 +785,7 @@ export default function Nutrition({ user, profile }) {
       .nutrition-frequent-list em{flex:0 0 auto;border:1px solid var(--gold-dark);color:var(--gold-light);font-style:normal;font-size:12px;padding:4px 7px}
       .nutrition-frequent-empty{text-align:center;padding:24px 8px}.nutrition-frequent-empty strong,.nutrition-frequent-empty small{display:block}
       .nutrition-frequent-empty strong{font-family:'Cinzel',serif;color:var(--gold-light)}.nutrition-frequent-empty small{color:var(--charcoal-light);margin:7px 0 18px}
+      @media(max-width:640px){.nutrition-import-items label{grid-template-columns:22px 1fr}.nutrition-import-items em{grid-column:2;text-align:left}.nutrition-import-summary{display:block}.nutrition-import-summary small{display:block;margin-top:3px}}
     `}</style>
   </div>
 }

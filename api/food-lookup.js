@@ -39,9 +39,29 @@ function curatedMatches(query) {
 async function authenticatedUser(req) {
   const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
   if (!token) return null
-  const client = createClient(process.env.REACT_APP_SUPABASE_URL, process.env.REACT_APP_SUPABASE_ANON_KEY)
+  const client = createClient(
+    process.env.REACT_APP_SUPABASE_URL,
+    process.env.REACT_APP_SUPABASE_ANON_KEY,
+    { global: { headers: { Authorization: `Bearer ${token}` } } }
+  )
   const { data, error } = await client.auth.getUser(token)
-  return error ? null : data.user
+  return error ? null : { user: data.user, client }
+}
+
+function restaurantFood(food) {
+  return {
+    id: food.id,
+    name: food.food_name,
+    brand: food.restaurant_name,
+    amount: number(food.serving_amount) || 1,
+    unit: food.serving_unit || 'serving',
+    servingLabel: food.serving_label || `${food.serving_amount || 1} ${food.serving_unit || 'serving'}`,
+    calories: number(food.calories),
+    protein: number(food.protein),
+    carbs: number(food.carbs),
+    fat: number(food.fat),
+    source: 'Restaurant Library'
+  }
 }
 
 function number(value) {
@@ -89,7 +109,8 @@ function usdaFood(food) {
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' })
-  if (!await authenticatedUser(req)) return res.status(401).json({ error: 'Please sign in again.' })
+  const auth = await authenticatedUser(req)
+  if (!auth) return res.status(401).json({ error: 'Please sign in again.' })
 
   const barcode = String(req.query.barcode || '').replace(/\D/g, '')
   const query = String(req.query.q || '').trim()
@@ -106,8 +127,21 @@ export default async function handler(req, res) {
     }
 
     if (query.length < 2) return res.status(400).json({ error: 'Enter at least two letters.' })
+    const cleanQuery = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+    const queryTokens = cleanQuery.split(' ').filter(token => token.length > 1)
+    const { data: restaurantRows } = await auth.client.from('restaurant_foods')
+      .select('id, restaurant_name, food_name, serving_amount, serving_unit, serving_label, calories, protein, carbs, fat')
+      .or(queryTokens.flatMap(token => [`restaurant_name.ilike.%${token}%`, `food_name.ilike.%${token}%`]).join(','))
+      .limit(100)
+    const restaurantFoods = (restaurantRows || [])
+      .filter(food => {
+        const text = `${food.restaurant_name} ${food.food_name}`.toLowerCase()
+        return queryTokens.every(token => text.includes(token))
+      })
+      .slice(0, 20)
+      .map(restaurantFood)
     const curated = curatedMatches(query)
-    if (curated.length) return res.status(200).json({ foods: curated })
+    if (restaurantFoods.length || curated.length) return res.status(200).json({ foods: [...restaurantFoods, ...curated] })
     if (process.env.USDA_API_KEY) {
       const response = await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?api_key=' + encodeURIComponent(process.env.USDA_API_KEY), {
         method: 'POST',
