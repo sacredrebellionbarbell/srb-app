@@ -32,7 +32,11 @@ const CURATED_FOODS = [
 function curatedMatches(query) {
   const normalized = query.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
   if (!normalized) return []
-  return CURATED_FOODS.filter(food => food.aliases.some(alias => alias.includes(normalized) || normalized.includes(alias)))
+  const tokens = normalized.split(' ').filter(Boolean)
+  return CURATED_FOODS.filter(food => food.aliases.some(alias => {
+    const aliasTokens = alias.split(' ')
+    return alias.includes(normalized) || normalized.includes(alias) || tokens.every(token => aliasTokens.includes(token))
+  }))
     .map(({ aliases, ...food }) => food)
 }
 
@@ -127,6 +131,8 @@ export default async function handler(req, res) {
     }
 
     if (query.length < 2) return res.status(400).json({ error: 'Enter at least two letters.' })
+    const curated = curatedMatches(query)
+    if (curated.length) return res.status(200).json({ foods: curated })
     const cleanQuery = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
     const queryTokens = cleanQuery.split(' ').filter(token => token.length > 1)
     const { data: restaurantRows } = await auth.client.from('restaurant_foods')
@@ -140,8 +146,7 @@ export default async function handler(req, res) {
       })
       .slice(0, 20)
       .map(restaurantFood)
-    const curated = curatedMatches(query)
-    if (restaurantFoods.length || curated.length) return res.status(200).json({ foods: [...restaurantFoods, ...curated] })
+    if (restaurantFoods.length) return res.status(200).json({ foods: restaurantFoods })
     if (process.env.USDA_API_KEY) {
       const response = await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?api_key=' + encodeURIComponent(process.env.USDA_API_KEY), {
         method: 'POST',
@@ -153,6 +158,8 @@ export default async function handler(req, res) {
     }
 
     const response = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=12`)
+    const contentType = response.headers.get('content-type') || ''
+    if (!response.ok || !contentType.includes('application/json')) return res.status(200).json({ foods: [] })
     const data = await response.json()
     return res.status(200).json({ foods: (data.products || []).filter(p => p.product_name).map(offProduct) })
   } catch (error) {
