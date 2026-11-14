@@ -361,6 +361,7 @@ function AddFoodModal({ onClose, onConfirm }) {
   const [manual, setManual] = useState({ ...EMPTY_FOOD, meal: 'Meal' })
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
+  const [searchAttempted, setSearchAttempted] = useState(false)
   const [frequentFoods, setFrequentFoods] = useState([])
   const [frequentLoading, setFrequentLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -394,7 +395,7 @@ function AddFoodModal({ onClose, onConfirm }) {
   }, [])
 
   const lookup = async url => {
-    setBusy(true); setError('')
+    setBusy(true); setError(''); setSearchAttempted(true)
     try {
       const headers = await authHeaders()
       const response = await fetch(url, { headers })
@@ -512,8 +513,9 @@ function AddFoodModal({ onClose, onConfirm }) {
           </div>}
 
           {mode === 'search' && <div>
-            <form className="nutrition-search" onSubmit={search}><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search chicken, yogurt, cereal..." /><button className="btn-sm" disabled={busy}>Search</button></form>
+            <form className="nutrition-search" onSubmit={search}><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search chicken, yogurt, cereal..." /><button type="submit" className="btn-sm" disabled={busy || query.trim().length < 2}>{busy ? 'Searching...' : 'Search'}</button></form>
             <div className="nutrition-search-results">{results.map((food, index) => <button key={`${food.id}-${index}`} onClick={() => chooseSearchFood(food)}><strong>{food.name}</strong><small>{food.brand && `${food.brand} · `}{rounded(food.calories)} cal per {food.servingLabel || '100 g'}</small></button>)}</div>
+            {searchAttempted && !busy && !error && !results.length && <div className="nutrition-search-empty">No foods found. Try a shorter name or enter it manually.</div>}
             <button className="btn-ghost" onClick={() => setMode('manual')}>Can’t find it? Enter manually</button>
           </div>}
 
@@ -772,6 +774,7 @@ export default function Nutrition({ user, profile }) {
     <style>{`
       .nutrition-own-goals{margin-top:14px}.nutrition-own-goals summary{cursor:pointer;font-family:'Cinzel',serif;color:var(--gold-light);font-size:16px}.nutrition-own-goals[open] summary{margin-bottom:8px}.nutrition-own-goals .btn-primary{max-width:260px}
       .nutrition-source-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.nutrition-source-tabs button{border:1px solid var(--border);background:rgba(255,248,236,.04);color:var(--charcoal-light);padding:10px;cursor:pointer}.nutrition-source-tabs button.active{border-color:var(--gold);color:var(--gold-light);background:rgba(215,184,111,.1)}
+      .nutrition-search-empty{border:1px solid var(--border);color:var(--charcoal-light);padding:14px;text-align:center;margin:10px 0}
       .nutrition-pdf-picker{display:block;border:1px dashed var(--gold-dark);padding:18px;text-align:center;color:var(--bone);cursor:pointer;margin-bottom:14px}.nutrition-pdf-picker strong,.nutrition-pdf-picker small{display:block}.nutrition-pdf-picker small{color:var(--charcoal-light);margin-top:4px}.nutrition-pdf-picker input{display:none}
       .nutrition-import-summary{display:flex;justify-content:space-between;gap:12px;margin:16px 0 10px;color:var(--gold-light)}.nutrition-import-summary small{color:var(--charcoal-light)}.nutrition-import-filter{width:100%;background:rgba(255,248,236,.12);border:1px solid var(--border-strong);color:var(--bone);font-size:16px;padding:10px;margin:10px 0}.nutrition-import-items{max-height:45vh;overflow:auto;display:grid;gap:6px;margin-bottom:14px}.nutrition-import-items label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;border:1px solid var(--border);padding:10px;color:var(--bone);cursor:pointer}.nutrition-import-items label.incomplete{opacity:.55;cursor:default}.nutrition-import-items strong,.nutrition-import-items small{display:block}.nutrition-import-items small{color:var(--charcoal-light);margin-top:2px}.nutrition-import-items em{font-style:normal;color:var(--gold-light);font-size:12px;text-align:right}.nutrition-import-notice{border:1px solid var(--moss-light);background:rgba(130,144,106,.16);color:var(--bone);padding:10px;margin-bottom:12px}
       .nutrition-restaurant-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}.nutrition-restaurant-row:last-child{border-bottom:0}.nutrition-restaurant-row strong,.nutrition-restaurant-row small{display:block}.nutrition-restaurant-row strong{color:var(--bone)}.nutrition-restaurant-row small{color:var(--charcoal-light);margin-top:3px}

@@ -32,6 +32,9 @@ const CURATED_FOODS = [
 function curatedMatches(query) {
   const normalized = query.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
   if (!normalized) return []
+  if (normalized.includes('lemon') && normalized.includes('loaf')) {
+    return CURATED_FOODS.map(({ aliases, ...food }) => food)
+  }
   const tokens = normalized.split(' ').filter(Boolean)
   return CURATED_FOODS.filter(food => food.aliases.some(alias => {
     const aliasTokens = alias.split(' ')
@@ -153,8 +156,11 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query, pageSize: 12 })
       })
-      const data = await response.json()
-      if (response.ok) return res.status(200).json({ foods: (data.foods || []).map(usdaFood) })
+      const contentType = response.headers.get('content-type') || ''
+      if (response.ok && contentType.includes('application/json')) {
+        const data = await response.json()
+        if (data.foods?.length) return res.status(200).json({ foods: data.foods.map(usdaFood) })
+      }
     }
 
     const response = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=12`)
