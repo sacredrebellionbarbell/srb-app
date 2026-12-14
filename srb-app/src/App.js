@@ -8,6 +8,8 @@ import PostWorkout from './components/PostWorkout'
 import PhotoWorkout from './components/PhotoWorkout'
 import Profile from './components/Profile'
 import Schedule from './components/Schedule'
+import Challenge from './components/Challenge'
+import { hasClassAccess } from './utils/access'
 import CRM from './components/CRM'
 import WaiverForm from './components/WaiverForm'
 import Onboarding from './components/Onboarding'
@@ -24,15 +26,15 @@ import { isPaidMember } from './utils/access'
 
 const LAST_TAB_KEY = 'srb-last-tab'
 const APP_TABS = new Set([
-  'command', 'workouts', 'schedule', 'planner', 'post', 'programs',
+  'command', 'workouts', 'schedule', 'open-gym-tools', 'challenge', 'planner', 'post', 'programs',
   'resources', 'nutrition', 'photo', 'sheet-import', 'crm', 'shop', 'profile'
 ])
-const COACH_TABS = new Set(['command', 'planner', 'post', 'photo', 'sheet-import', 'crm'])
+const COACH_TABS = new Set(['command', 'open-gym-tools', 'planner', 'post', 'photo', 'sheet-import', 'crm'])
 
 function getSavedTab() {
   try {
     const savedTab = window.localStorage.getItem(LAST_TAB_KEY)
-    return APP_TABS.has(savedTab) ? savedTab : 'workouts'
+    return savedTab !== 'schedule' && APP_TABS.has(savedTab) ? savedTab : 'workouts'
   } catch {
     return 'workouts'
   }
@@ -150,8 +152,12 @@ function AppMain() {
       <main className="main">
         <AthleteMomentum user={session.user} profile={profile} />
         {tab === 'command' && isCoach && <CommandCenter user={session.user} />}
-        {tab === 'workouts' && <Workouts user={session.user} profile={profile} />}
-        {tab === 'schedule' && <Schedule user={session.user} profile={profile} />}
+        {(tab === 'workouts' || tab === 'schedule') && <Schedule user={session.user} profile={profile}
+          renderWorkout={(date, track) => <Workouts user={session.user} profile={profile} trainingDate={date} classTrack={track} />} />}
+        {tab === 'open-gym-tools' && isCoach && <Schedule user={session.user} profile={profile} manageOpenGym />}
+        {tab === 'challenge' && (isCoach || hasClassAccess(profile)
+          ? <Challenge user={session.user} isCoach={isCoach} />
+          : <p>Challenges are available to Class Access members.</p>)}
         {tab === 'planner' && isCoach && <CoachPlanner setTab={setTab} />}
         {tab === 'post' && isCoach && <PostWorkout user={session.user} onPosted={() => {}} />}
         {tab === 'programs' && <Programs user={session.user} profile={profile} />}
