@@ -1,48 +1,240 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíã~¹N‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉĞI•…Ğ°ìÕÍ•™™•Ğ°ÕÍ•I•˜°ÕÍ•MÑ…Ñ”ô™É½´€É•…Ğœ)¥µÁ½ÉĞì¥ÍA…¥‘5•µ‰•Èô™É½´€œ¸¸½ÕÑ¥±Ì½…•ÍÌœ()½¹ÍĞ±½¼€ôÁÉ½•ÍÌ¹•¹Ø¹AU	1%}UI0€¬€œ½±½¼¹©Áœœ()½¹ÍĞ9Y}%Q5L€ôl(€ì¥è€İ½É­½ÕÑÌœ°±…‰•°è€QÉ…¥¹¥¹œœ°¥½¸è€ŸŠ^$œ°½…¡=¹±äè™…±Í”ô°(€ì¥è€¡…±±•¹”œ°±…‰•°è€¡…±±•¹”œ°¥½¸è€ŸŠbœ°½…¡=¹±äè™…±Í”ô°(€ì¥è€¹ÕÑÉ¥Ñ¥½¸œ°±…‰•°è€9ÕÑÉ¥Ñ¥½¸œ°¥½¸è€ŸŠ^@œ°½…¡=¹±äè™…±Í”°µ•µ‰•É=¹±äèÑÉÕ”ô°(€ì¥è€ÁÉ½™¥±”œ°±…‰•°è€AÉ½™¥±”œ°¥½¸è€ŸŠ^<œ°½…¡=¹±äè™…±Í”ô°(€ì¥è€ÁÉ½É…µÌœ°±…‰•°è€AÉ½É…µÌœ°¥½¸è€ŸÂ~Nœ°½…¡=¹±äè™…±Í”ô°(€ì¥è€É•Í½ÕÉ•Ìœ°±…‰•°è€I•Í½ÕÉ•Ìœ°¥½¸è€ŸÂ~R\œ°½…¡=¹±äè™…±Í”ô°(€ì¥è€±•…‘•É‰½…É‘Ìœ°±…‰•°è€1•…‘•É‰½…É‘Ìœ°¥½¸è€ŸŠbœ°½…¡=¹±äè™…±Í”°Ñ…É•Ğè€İ½É­½ÕÑÌœô°(€ì¥è€Í¡½Àœ°±…‰•°è€M¡½Àœ°¥½¸è€ŸÂ~n7¾â<œ°½…¡=¹±äè™…±Í”ô°(€ì¥è€½µµ…¹œ°±…‰•°è€½µµ…¹•¹Ñ•Èœ°¥½¸è€ŸŠ2œ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€½Á•¸µå´µÑ½½±Ìœ°±…‰•°è€=Á•¸å´Q½½±Ìœ°¥½¸è€ŸŠZ˜œ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€Á±…¹¹•Èœ°±…‰•°è€AÉ½É…µµ¥¹œ	½…Éœ°¥½¸è€ŸŠZ˜œ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€Á½ÍĞœ°±…‰•°è€A½ÍĞ]½É­½ÕĞœ°¥½¸è€ŸŠr?¾â<œ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€Á¡½Ñ¼œ°±…‰•°è€UÁ±½…A¡½Ñ¼œ°¥½¸è€ŸÂ~NÜœ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€Í¡••Ğµ¥µÁ½ÉĞœ°±…‰•°è€%µÁ½ÉĞM¡••Ğœ°¥½¸è€ŸÂ~Nœ°½…¡=¹±äèÑÉÕ”ô°(€ì¥è€É´œ°±…‰•°è€5•µ‰•ÉÌœ°¥½¸è€ŸÂ~F”œ°½…¡=¹±äèÑÉÕ”ô°)t()•áÁ½ÉĞ‘•™…Õ±Ğ™Õ¹Ñ¥½¸9…Ø¡ìÕÍ•È°ÁÉ½™¥±”°Ñ…ˆ°Í•ÑQ…ˆ°½¹1½½ÕĞô¤ì(€½¹ÍĞm½Á•¸°Í•Ñ=Á•¹t€ôÕÍ•MÑ…Ñ”¡™…±Í”¤(€½¹ÍĞÍ¥‘•‰…ÉI•˜€ôÕÍ•I•˜¡¹Õ±°¤(€½¹ÍĞ¥Í½… €ôÁÉ½™¥±”ü¹É½±”€ôôô€½… œ(€½¹ÍĞ¥¹¥Ñ¥…±Ì€ô€¡ÁÉ½™¥±”ü¹¹…µ”ñğÕÍ•Èü¹•µ…¥°ñğ€Tœ¤¹ÍÁ±¥Ğ œ€œ¤¹µ…À¡¸€ôø¹lÁt¤¹©½¥¸ œœ¤¹Ñ½UÁÁ•É…Í” ¤¹Í±¥” À°€È¤((€€¼¼±½Í”Í¥‘•‰…È½¸½ÕÑÍ¥‘”±¥¬(€ÕÍ•™™•Ğ  ¤€ôøì(€€€½¹ÍĞ¡…¹‘±•±¥¬€ô€¡”¤€ôøì(€€€€€¥˜€¡½Á•¸€˜˜Í¥‘•‰…ÉI•˜¹ÕÉÉ•¹Ğ€˜˜€…Í¥‘•‰…ÉI•˜¹ÕÉÉ•¹Ğ¹½¹Ñ…¥¹Ì¡”¹Ñ…É•Ğ¤¤ì(€€€€€€€Í•Ñ=Á•¸¡™…±Í”¤(€€€€€ô(€€€ô(€€€‘½Õµ•¹Ğ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È µ½ÕÍ•‘½İ¸œ°¡…¹‘±•±¥¬¤(€€€‘½Õµ•¹Ğ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È Ñ½Õ¡ÍÑ…ÉĞœ°¡…¹‘±•±¥¬¤(€€€É•ÑÕÉ¸€ ¤€ôøì(€€€€€‘½Õµ•¹Ğ¹É•µ½Ù•Ù•¹Ñ1¥ÍÑ•¹•È µ½ÕÍ•‘½İ¸œ°¡…¹‘±•±¥¬¤(€€€€€‘½Õµ•¹Ğ¹É•µ½Ù•Ù•¹Ñ1¥ÍÑ•¹•È Ñ½Õ¡ÍÑ…ÉĞœ°¡…¹‘±•±¥¬¤(€€€ô(€ô°m½Á•¹t¤((€€¼¼±½Í”Í¥‘•‰…È½¸Ñ…ˆ¡…¹”(€½¹ÍĞ¡…¹‘±•Q…‰¡…¹”€ô€¡¥¤€ôøì(€€€½¹ÍĞ¥Ñ•´€ô9Y}%Q5L¹™¥¹¡¹…Ù%Ñ•´€ôø¹…Ù%Ñ•´¹¥€ôôô¥¤(€€€Í•ÑQ…ˆ¡¥Ñ•´ü¹Ñ…É•Ğñğ¥¤(€€€Í•Ñ=Á•¸¡™…±Í”¤(€ô((€½¹ÍĞÙ¥Í¥‰±•%Ñ•µÌ€ô9Y}%Q5L¹™¥±Ñ•È¡¥Ñ•´€ôø€ …¥Ñ•´¹½…¡=¹±äñğ¥Í½… ¤€˜˜€ …¥Ñ•´¹µ•µ‰•É=¹±äñğ¥Í½… ñğ¥ÍA…¥‘5•µ‰•È¡ÁÉ½™¥±”¤¤¤(€½¹ÍĞÕÉÉ•¹Ñ%Ñ•´€ô9Y}%Q5L¹™¥¹¡¥Ñ•´€ôø¥Ñ•´¹¥€ôôôÑ…ˆ¤(€½¹ÍĞ‰½ÑÑ½µ%‘Ì€ô¥Í½… ñğ¥ÍA…¥‘5•µ‰•È¡ÁÉ½™¥±”¤€ülİ½É­½ÕÑÌœ°€¹ÕÑÉ¥Ñ¥½¸œ°€ÁÉ½™¥±”t€èlİ½É­½ÕÑÌœ°€É•Í½ÕÉ•Ìœ°€ÁÉ½™¥±”t(€½¹ÍĞ‰½ÑÑ½µ%Ñ•µÌ€ôÙ¥Í¥‰±•%Ñ•µÌ¹™¥±Ñ•È¡¥Ñ•´€ôø‰½ÑÑ½µ%‘Ì¹¥¹±Õ‘•Ì¡¥Ñ•´¹¥¤¤((€É•ÑÕÉ¸€ (€€€€ğø(€€€€€ì¼¨Q½À¡•…‘•È‰…È€¨½ô(€€€€€€ñ¡•…‘•ÈÍÑå±”õíì(€€€€€€€Á½Í¥Ñ¥½¸è€™¥á•œ°Ñ½Àè€À°±•™Ğè€À°É¥¡Ğè€À°é%¹‘•àè€ÄÀÀ°(€€€€€€€¡•¥¡Ğè€œÔÙÁàœ°(€€€€€€€‰…­É½Õ¹è€É‰„ Èà°Èà°ÈØ°À¸äÜ¤œ°(€€€€€€€‰½É‘•É	½ÑÑ½´è€œÅÁàÍ½±¥Ù…È ´µ‰½É‘•È¤œ°(€€€€€€€‘¥ÍÁ±…äè€™±•àœ°…±¥¹%Ñ•µÌè€•¹Ñ•Èœ°©ÕÍÑ¥™å½¹Ñ•¹Ğè€ÍÁ…”µ‰•Ñİ••¸œ°(€€€€€€€Á…‘‘¥¹œè€œÀ€ÅÉ•´œ°(€€€€€€€‰…­‘É½Á¥±Ñ•Èè€‰±ÕÈ áÁà¤œ(€€€€€õôø(€€€€€€€ì¼¨!…µ‰ÕÉ•È€¨½ô(€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€½¹±¥¬õì ¤€ôøÍ•Ñ=Á•¸¡¼€ôø€…¼¥ô(€€€€€€€€€ÍÑå±”õíì‰…­É½Õ¹è€¹½¹”œ°‰½É‘•Èè€¹½¹”œ°ÕÉÍ½Èè€Á½¥¹Ñ•Èœ°Á…‘‘¥¹œè€œáÁàœ°‘¥ÍÁ±…äè€™±•àœ°™±•á¥É•Ñ¥½¸è€½±Õµ¸œ°…Àè€œÕÁàœ°…±¥¹%Ñ•µÌè€•¹Ñ•Èœ°©ÕÍÑ¥™å½¹Ñ•¹Ğè€•¹Ñ•Èœõô(€€€€€€€€€…É¥„µ±…‰•°ô‰=Á•¸µ•¹Ôˆ(€€€€€€€€ø(€€€€€€€€€€ñÍÁ…¸ÍÑå±”õíì‘¥ÍÁ±…äè€‰±½¬œ°İ¥‘Ñ è€œÈÉÁàœ°¡•¥¡Ğè€œÉÁàœ°‰…­É½Õ¹è½Á•¸€ü€Ù…È ´µ½±µ±¥¡Ğ¤œ€è€Ù…È ´µ‰½¹”¤œ°‰½É‘•ÉI…‘¥ÕÌè€œÉÁàœ°ÑÉ…¹Í¥Ñ¥½¸è€…±°€À¸ÉÌœ°ÑÉ…¹Í™½É´è½Á•¸€ü€É½Ñ…Ñ” ĞÕ‘•œ¤ÑÉ…¹Í±…Ñ” ÕÁà°€ÕÁà¤œ€è€¹½¹”œõô€¼ø(€€€€€€€€€€ñÍÁ…¸ÍÑå±”õíì‘¥ÍÁ±…äè€‰±½¬œ°İ¥‘Ñ è€œÈÉÁàœ°¡•¥¡Ğè€œÉÁàœ°‰…­É½Õ¹è½Á•¸€ü€ÑÉ…¹ÍÁ…É•¹Ğœ€è€Ù…È ´µ‰½¹”¤œ°‰½É‘•ÉI…‘¥ÕÌè€œÉÁàœ°ÑÉ…¹Í¥Ñ¥½¸è€…±°€À¸ÉÌœõô€¼ø(€€€€€€€€€€ñÍÁ…¸ÍÑå±”õíì‘¥ÍÁ±…äè€‰±½¬œ°İ¥‘Ñ è€œÈÉÁàœ°¡•¥¡Ğè€œÉÁàœ°‰…­É½Õ¹è½Á•¸€ü€Ù…È ´µ½±µ±¥¡Ğ¤œ€è€Ù…È ´µ‰½¹”¤œ°‰½É‘•ÉI…‘¥ÕÌè€œÉÁàœ°ÑÉ…¹Í¥Ñ¥½¸è€…±°€À¸ÉÌœ°ÑÉ…¹Í™½É´è½Á•¸€ü€É½Ñ…Ñ” ´ĞÕ‘•œ¤ÑÉ…¹Í±…Ñ” ÕÁà°€´ÕÁà¤œ€è€¹½¹”œõô€¼ø(€€€€€€€€ğ½‰ÕÑÑ½¸ø((€€€€€€€ì¼¨•¹Ñ•ÈƒŠPÕÉÉ•¹ĞÑ…ˆ¹…µ”€¨½ô(€€€€€€€€ñ‘¥ØÍÑå±”õíì™½¹Ñ…µ¥±äè€¥¹é•°°Í•É¥˜œ°™½¹ÑM¥é”è€œÄÑÁàœ°±•ÑÑ•ÉMÁ…¥¹œè€œÍÁàœ°½±½Èè€Ù…È ´µ½±µ±¥¡Ğ¤œ°Ñ•áÑQÉ…¹Í™½É´è€ÕÁÁ•É…Í”œõôø(€€€€€€€€€íÕÉÉ•¹Ñ%Ñ•´ü¹±…‰•°ñğ€M…É•I•‰•±±¥½¸ô(€€€€€€€€ğ½‘¥Øø((€€€€€€€ì¼¨I¥¡ĞƒŠP…Ù…Ñ…È€¨½ô(€€€€€€€€ñ‘¥Ø½¹±¥¬õì ¤€ôø¡…¹‘±•Q…‰¡…¹” ÁÉ½™¥±”œ¥ôÍÑå±”õíìÕÉÍ½Èè€Á½¥¹Ñ•Èœõôø(€€€€€€€€€íÁÉ½™¥±”ü¹…Ù…Ñ…É}ÕÉ°(€€€€€€€€€€€€ü€ñ¥µœÍÉŒõíÁÉ½™¥±”¹…Ù…Ñ…É}ÕÉ±ô…±ĞôˆˆÍÑå±”õíìİ¥‘Ñ è€œÌÉÁàœ°¡•¥¡Ğè€œÌÉÁàœ°‰½É‘•ÉI…‘¥ÕÌè€œÔÀ”œ°½‰©•Ñ¥Ğè€½Ù•Èœ°‰½É‘•Èè€œÅÁàÍ½±¥Ù…È ´µ½±µ‘…É¬¤œõô€¼ø(€€€€€€€€€€€€è€ñ‘¥ØÍÑå±”õíìİ¥‘Ñ è€œÌÉÁàœ°¡•¥¡Ğè€œÌÉÁàœ°‰½É‘•ÉI…‘¥ÕÌè€œÔÀ”œ°‰…­É½Õ¹è€Ù…È ´µ½±µ‘…É¬¤œ°‘¥ÍÁ±…äè€™±•àœ°…±¥¹%Ñ•µÌè€•¹Ñ•Èœ°©ÕÍÑ¥™å½¹Ñ•¹Ğè€•¹Ñ•Èœ°™½¹Ñ…µ¥±äè€¥¹é•°°Í•É¥˜œ°™½¹ÑM¥é”è€œÄÉÁàœ°½±½Èè€Ù…È ´µ½±µ±¥¡Ğ¤œ°‰½É‘•Èè€œÅÁàÍ½±¥Ù…È ´µ½±µ‘…É¬¤œõôùí¥¹¥Ñ¥…±Íôğ½‘¥Øø(€€€€€€€€€ô(€€€€€€€€ğ½‘¥Øø(€€€€€€ğ½¡•…‘•Èø((€€€€€ì¼¨=Ù•É±…ä€¨½ô(€€€€€í½Á•¸€˜˜€ (€€€€€€€€ñ‘¥ØÍÑå±”õíìÁ½Í¥Ñ¥½¸è€™¥á•œ°¥¹Í•Ğè€À°‰…­É½Õ¹è€É‰„ À°À°À°À¸Ô¤œ°é%¹‘•àè€ÄÔÀ°‰…­‘É½Á¥±Ñ•Èè€‰±ÕÈ ÉÁà¤œõô€¼ø(€€€€€€¥ô((€€€€€ì¼¨M¥‘•‰…È€¨½ô(€€€€€€ñ‘¥Ø(€€€€€€€É•˜õíÍ¥‘•‰…ÉI•™ô(€€€€€€€ÍÑå±”õíì(€€€€€€€€€Á½Í¥Ñ¥½¸è€™¥á•œ°Ñ½Àè€À°±•™Ğè€À°‰½ÑÑ½´è€À°é%¹‘•àè€ÈÀÀ°(€€€€€€€€€İ¥‘Ñ è€œÈàÁÁàœ°(€€€€€€€€€‰…­É½Õ¹è€œŒÅ„Å„Äàœ°(€€€€€€€€€‰½É‘•ÉI¥¡Ğè€œÅÁàÍ½±¥Ù…È ´µ‰½É‘•È¤œ°(€€€€€€€€€ÑÉ…¹Í™½É´è½Á•¸€ü€ÑÉ…¹Í±…Ñ•` À¤œ€è€ÑÉ…¹Í±…Ñ•` ´ÄÀÀ”¤œ°(€€€€€€€€€ÑÉ…¹Í¥Ñ¥½¸è€ÑÉ…¹Í™½É´€À¸ÈÕÌÕ‰¥Œµ‰•é¥•È À¸Ğ°€À°€À¸È°€Ä¤œ°(€€€€€€€€€‘¥ÍÁ±…äè€™±•àœ°™±•á¥É•Ñ¥½¸è€½±Õµ¸œ°(€€€€€€€€€½Ù•É™±½İdè€…ÕÑ¼œ(€€€€€€€õô(€€€€€€ø(€€€€€€€ì¼¨M¥‘•‰…È¡•…‘•È€¨½ô(€€€€€€€€ñ‘¥ØÍÑå±”õíìÁ…‘‘¥¹œè€œÄ¸ÕÉ•´€Ä¸ÈÕÉ•´€ÅÉ•´œ°‰½É‘•É	½ÑÑ½´è€œÅÁàÍ½±¥Ù…È ´µ‰½É‘•È¤œ°‘¥ÍÁ±…äè€™±•àœ°…±¥¹%Ñ•µÌè€•¹Ñ•Èœ°…Àè€œÄÉÁàœõôø(€€€€€€€€€€ñ¥µœÍÉŒõí±½½ô…±Ğô‰MIˆÍÑå±”õíìİ¥‘Ñ è€œĞÁÁàœ°¡•¥¡Ğè€œĞÁÁàœ°ƒ~¹¶‰ËkºwµçZ]ˆİ[O^ŞÈ›^ˆKZ[•ÚYˆ_O‚ˆ]ˆİ[O^ŞÈ›ÛÚ^™Nˆ	ÌM	ËÛÛÜˆ	İ˜\ŠKX›Û™JIË›ÛÙZYÚˆ	ÍL	ËÚ]TÜXÙNˆ	Û›İÜ˜\	Ëİ™\™›İÎˆ	ÚY[‰Ë^İ™\™›İÎˆ	Ù[\Ú\ÉÈ_OÜ›Ùš[OË›˜[YH\Ù\Ë™[XZ[OÙ]‚ˆÜ›Ùš[OË›Y[X™\œÚ\İ\H	‰ˆ
-ˆ]ˆİ[O^ŞÈ›ÛÚ^™Nˆ	ÌL\	ËÛÛÜˆ	İ˜\ŠKYÛÛY\šÊIË]\”ÜXÚ[™Îˆ	Ì\	Ë^˜[œÙ›Ü›Nˆ	İ\\˜Ø\ÙIÈ_OÜ›Ùš[K›Y[X™\œÚ\İ\_OÙ]‚ˆ
-_BˆÙ]‚ˆÙ]‚‚ˆËÊˆ˜]ˆ][\È
-‹ßBˆ˜]ˆİ[O^ŞÈ›^ˆKY[™Îˆ	ÌÍ\™[H	È_O‚ˆËÊˆ]]H][\È
-‹ßBˆ]ˆİ[O^ŞÈY[™Îˆ	ÌÍ\™[IËX\™Ú[›İÛNˆ	Ì\™[IÈ_O‚ˆİš\ÚX›R][\Ë™š[\ŠHOˆZK˜ÛØXÚÛ›H	‰ˆVÉİÛÜšÛİ]ÉË	ÜØÚY[IË	Û]š][Û‰×Kš[˜ÛY\ÊKšY
-JK›X\
-][HOˆ
-ˆ]Û‚ˆÙ^O^Ú][KšYBˆÛÛXÚÏ^Ê
-HOˆ[™UXÚ[™ÙJ][KšY
-_Bˆİ[O^ŞÂˆÚYˆ	ÌL	IË\Ü^Nˆ	Ù›^	Ë[YÛ’][\Îˆ	ØÙ[\‰ËØ\ˆ	ÌLœ	ËˆY[™Îˆ	ÌLLœ	Ë›Ü™\”˜Y]\Îˆ	Íœ	Ë›Ü™\ˆ	Û›Û™IËİ\œÛÜˆ	ÜÚ[\‰Ëˆ˜XÚÙÜ›İ[™ˆXˆOOH][KšYÈ	Ü™Ø˜JŒMKL‹ŒLŠIÈˆ	İ˜[œÜ\™[	Ëˆ›Ü™\“YˆXˆOOH][KšYÈ	ÌœÛÛY˜\ŠKYÛÛ
-IÈˆ	ÌœÛÛY˜[œÜ\™[	ËˆÛÛÜˆXˆOOH][KšYÈ	İ˜\ŠKYÛÛ[YÚ
-IÈˆ	İ˜\ŠKXÚ\˜ÛØ[[YÚ
-IËˆ›Û˜[Z[NˆXˆOOH][KšYÈ	ĞÚ[™[Ù\šY‰Èˆ	Ó]ËØ[œË\Ù\šY‰Ëˆ›ÛÚ^™Nˆ	ÌM	Ë]\”ÜXÚ[™ÎˆXˆOOH][KšYÈ	Ì\	Èˆ	Ì	Ëˆ^[YÛˆ	ÛY	Ë˜[œÚ][Ûˆ	Ø[ŒM\ÉÂˆ_Bˆ‚ˆÜ[ˆİ[O^ŞÈ›ÛÚ^™Nˆ	ÌN	Ë›^Úš[šÎˆ_OÚ][KšXÛÛŸOÜÜ[‚ˆÚ][K›X™[BˆØ]Û‚ˆ
-J_BˆÙ]‚‚ˆËÊˆÛØXÚ[Û›HÙXİ[Ûˆ
-‹ßBˆÚ\ĞÛØXÚ	‰ˆ
-ˆ‚ˆ]ˆİ[O^ŞÈY[™Îˆ	Ì\™[HKŒ\™[IË›ÛÚ^™Nˆ	ÌL	Ë]\”ÜXÚ[™Îˆ	Ìœ	ËÛÛÜˆ	İ˜\ŠKXÚ\˜ÛØ[[YÚ
-IË^˜[œÙ›Ü›Nˆ	İ\\˜Ø\ÙIËX\™Ú[•Üˆ	Ì\™[IÈ_O‚ˆÛØXÚÛÛÂˆÙ]‚ˆ]ˆİ[O^ŞÈY[™Îˆ	ÌÍ\™[IÈ_O‚ˆİš\ÚX›R][\Ë™š[\ŠHOˆK˜ÛØXÚÛ›JK›X\
-][HOˆ
-ˆ]Û‚ˆÙ^O^Ú][KšYBˆÛÛXÚÏ^Ê
-HOˆ[™UXÚ[™ÙJ][KšY
-_Bˆİ[O^ŞÂˆÚYˆ	ÌL	IË\Ü^Nˆ	Ù›^	Ë[YÛ’][\Îˆ	ØÙ[\‰ËØ\ˆ	ÌLœ	ËˆY[™Îˆ	ÌLLœ	Ë›Ü™\”˜Y]\Îˆ	Íœ	Ë›Ü™\ˆ	Û›Û™IËİ\œÛÜˆ	ÜÚ[\‰Ëˆ˜XÚÙÜ›İ[™ˆXˆOOH][KšYÈ	Ü™Ø˜JMŒ‹L‹LËŒLŠIÈˆ	İ˜[œÜ\™[	Ëˆ›Ü™\“YˆXˆOOH][KšYÈ	ÌœÛÛY˜\ŠK\›ÜÙJIÈˆ	ÌœÛÛY˜[œÜ\™[	ËˆÛÛÜˆXˆOOH][KšYÈ	İ˜\ŠK\›ÜÙK[YÚ
-IÈˆ	İ˜\ŠKXÚ\˜ÛØ[[YÚ
-IËˆ›Û˜[Z[NˆXˆOOH][KšYÈ	ĞÚ[™[Ù\šY‰Èˆ	Ó]ËØ[œË\Ù\šY‰Ëˆ›ÛÚ^™Nˆ	ÌM	Ë]\”ÜXÚ[™ÎˆXˆOOH][KšYÈ	Ì\	Èˆ	Ì	Ëˆ^[YÛˆ	ÛY	Ë˜[œÚ][Ûˆ	Ø[ŒM\ÉÂˆ_Bˆ‚ˆÜ[ˆİ[O^ŞÈ›ÛÚ^™Nˆ	ÌN	Ë›^Úš[šÎˆ_OÚ][KšXÛÛŸOÜÜ[‚ˆÚ][K›X™[BˆØ]Û‚ˆ
-J_BˆÙ]‚ˆÏ‚ˆ
-_BˆÛ˜]‚‚ˆËÊˆYÛ[™H
-ÈÚYÛˆİ]
-‹ßBˆ]ˆİ[O^ŞÈY[™Îˆ	Ì\™[HKŒ\™[IË›Ü™\•Üˆ	Ì\ÛÛY˜\ŠKX›Ü™\ŠIÈ_O‚ˆ]ˆİ[O^ŞÈ›ÛÚ^™Nˆ	ÌL	ËÛÛÜˆ	İ˜\ŠKXÚ\˜ÛØ[[YÚ
-IË›Ûİ[Nˆ	Ú][XÉËX\™Ú[›İÛNˆ	ÌLœ	Ë]\”ÜXÚ[™Îˆ	Ì\	È_O‚ˆİ™[™İ\Èš]X[ˆ™X™[[Ûˆ\ÈØXÜ™Y‚ˆÙ]‚ˆ]ÛˆÛ\ÜÓ˜[YOH˜‹YÚÜİˆÛÛXÚÏ^ÛÛ“ÙÛİ]Hİ[O^ŞÈÚYˆ	ÌL	IË›ÛÚ^™Nˆ	ÌLœ	È_O‚ˆÚYÛˆİ]ˆØ]Û‚ˆÙ]‚ˆÙ]‚‚ˆ˜]ˆÛ\ÜÓ˜[YOH˜›İÛK[˜]ˆˆ\šXK[X™[H”š[X\H˜]šYØ][Ûˆ‚ˆØ›İÛR][\Ë›X\
-][HOˆ
-ˆ]Û‚ˆÙ^O^Ú][KšYBˆ\OH˜]Ûˆ‚ˆÛ\ÜÓ˜[YO^Ø›İÛK[˜]‹Z][H	İXˆOOH][KšYÈ	ØXİ]™IÈˆ	ÉßXBˆÛÛXÚÏ^Ê
-HOˆ[™UXÚ[™ÙJ][KšY
-_Bˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH˜›İÛK[˜]‹ZXÛÛˆˆ\šXKZY[HYHÚ][KšXÛÛŸOÜÜ[‚ˆÜ[Ú][K›X™[OÜÜ[‚ˆØ]Û‚ˆ
-J_Bˆ]Û‚ˆ\OH˜]Ûˆ‚ˆÛ\ÜÓ˜[YO^Ø›İÛK[˜]‹Z][H	ÛÜ[ˆÈ	ØXİ]™IÈˆ	ÉßXBˆÛÛXÚÏ^Ê
-HOˆÙ]Ü[Š˜[YHOˆ]˜[YJ_Bˆ\šXKY^[™Y^ÛÜ[ŸBˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH˜›İÛK[˜]‹ZXÛÛˆ›İÛK[˜]‹[[Ü™Hˆ\šXKZY[HYH¸ (¸ (¸ (ÜÜ[‚ˆÜ[“[Ü™OÜÜ[‚ˆØ]Û‚ˆÛ˜]‚‚ˆİ[OØˆ˜›İÛK[˜]ÜÜÚ][Û™š^YÛYŒÜšYÚŒØ›İÛNŒŞ‹Z[™^ŒMÚZYÚÍÜY[™ÎÜX^
-[ŠØY™KX\™XKZ[œÙ]\šYÚ
-JHØ[ÊÜ
-È[ŠØY™KX\™XKZ[œÙ]X›İÛJJHX^
-[ŠØY™KX\™XKZ[œÙ][Y
-JNÙ\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎœ™\X]
-YœŠNØ˜XÚÙÜ›İ[™œ™Ø˜J‹N
-NØ›Ü™\‹]ÜŒ\ÛÛY˜\ŠKX›Ü™\‹\İ›Û™ÊNØ˜XÚÙ›ÜYš[\˜›\ŠLœ
-_Bˆ˜›İÛK[˜]‹Z][^ÛZ[‹]ÚYŒØ›Ü™\ŒØ˜XÚÙÜ›İ[™˜[œÜ\™[ØÛÛÜ˜\ŠKXÚ\˜ÛØ[[YÚ
-NÙ\Ü^N™›^Ù›^Y\™Xİ[Û˜ÛÛ[[Ø[YÛ‹Z][\Î˜Ù[\Ú\İYKXÛÛ[˜Ù[\ÙØ\ŒœÙ›ÛY˜[Z[N‰Ó]ÉËØ[œË\Ù\šYÙ›Û\Ú^™NŒL\Û]\‹\ÜXÚ[™ÎŒØİ\œÛÜœÚ[\ŸBˆ˜›İÛK[˜]‹Z][K˜Xİ]™^ØÛÛÜ˜\ŠKYÛÛ[YÚ
-_Bˆ˜›İÛK[˜]‹ZXÛÛÚZYÚŒ\Ù›Û\Ú^™NŒŒ\Û[™KZZYÚŒ\Ù›ÛY˜[Z[N‰ĞÚ[™[	ËÙ\šYŸBˆ˜›İÛK[˜]‹[[Ü™^Û]\‹\ÜXÚ[™ÎŒœÙ›Û\Ú^™NŒNBˆ›XZ[ÜY[™ËX›İÛNŒLLœZ[\Ü[BˆYYXJZ[‹]ÚYŒ\
-^Ë˜›İÛK[˜]ÛYL	NÜšYÚ˜]]Îİ˜[œÙ›Ü›N˜[œÛ]V
-ML	JNİÚY›Z[ŠŒŒL	JNØ›Ü™\‹[YŒ\ÛÛY˜\ŠKX›Ü™\ŠNØ›Ü™\‹\šYÚŒ\ÛÛY˜\ŠKX›Ü™\ŠNØ›Ü™\‹\˜Y]\ÎœœK˜›İÛK[˜]‹Z][^Ù›Û\Ú^™NŒLœ_BˆOÜİ[O‚‚ˆËÊˆÜXÙ\œÈÛÈÛÛ[Ù\Û‰İYH[™\ˆš^Y˜]šYØ][Ûˆ
-‹ßBˆ]ˆİ[O^ŞÈZYÚˆ	ÍMœ	È_HÏ‚ˆÏ‚ˆ
-BŸB
+import React, { useEffect, useRef, useState } from 'react'
+import { isPaidMember } from '../utils/access'
+
+const logo = process.env.PUBLIC_URL + '/logo.jpg'
+
+const NAV_ITEMS = [
+  { id: 'workouts', label: 'Training', icon: 'â—‰', coachOnly: false },
+  { id: 'challenge', label: 'Challenge', icon: 'â˜…', coachOnly: false },
+  { id: 'nutrition', label: 'Nutrition', icon: 'â—', coachOnly: false, memberOnly: true },
+  { id: 'profile', label: 'Profile', icon: 'â—', coachOnly: false },
+  { id: 'programs', label: 'Programs', icon: 'ğŸ“‚', coachOnly: false },
+  { id: 'resources', label: 'Resources', icon: 'ğŸ”—', coachOnly: false },
+  { id: 'leaderboards', label: 'Leaderboards', icon: 'â˜…', coachOnly: false, target: 'workouts' },
+  { id: 'shop', label: 'Shop', icon: 'ğŸ›ï¸', coachOnly: false },
+  { id: 'command', label: 'Command Center', icon: 'âŒ', coachOnly: true },
+  { id: 'open-gym-tools', label: 'Open Gym Tools', icon: 'â–¦', coachOnly: true },
+  { id: 'planner', label: 'Programming Board', icon: 'â–¦', coachOnly: true },
+  { id: 'post', label: 'Post Workout', icon: 'âœï¸', coachOnly: true },
+  { id: 'photo', label: 'Upload Photo', icon: 'ğŸ“·', coachOnly: true },
+  { id: 'sheet-import', label: 'Import Sheet', icon: 'ğŸ“„', coachOnly: true },
+  { id: 'crm', label: 'Members', icon: 'ğŸ‘¥', coachOnly: true },
+]
+
+export default function Nav({ user, profile, tab, setTab, onLogout }) {
+  const [open, setOpen] = useState(false)
+  const sidebarRef = useRef(null)
+  const isCoach = profile?.role === 'coach'
+  const initials = (profile?.name || user?.email || 'U').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
+
+  // Close sidebar on outside click
+  useEffect(() => {
+    const handleClick = (e) => {
+      if (open && sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        setOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClick)
+    document.addEventListener('touchstart', handleClick)
+    return () => {
+      document.removeEventListener('mousedown', handleClick)
+      document.removeEventListener('touchstart', handleClick)
+    }
+  }, [open])
+
+  // Close sidebar on tab change
+  const handleTabChange = (id) => {
+    const item = NAV_ITEMS.find(navItem => navItem.id === id)
+    setTab(item?.target || id)
+    setOpen(false)
+  }
+
+  const visibleItems = NAV_ITEMS.filter(item => (!item.coachOnly || isCoach) && (!item.memberOnly || isCoach || isPaidMember(profile)))
+  const currentItem = NAV_ITEMS.find(item => item.id === tab)
+  const bottomIds = isCoach || isPaidMember(profile) ? ['workouts', 'nutrition', 'profile'] : ['workouts', 'resources', 'profile']
+  const bottomItems = visibleItems.filter(item => bottomIds.includes(item.id))
+
+  return (
+    <>
+      {/* Top header bar */}
+      <header style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+        height: '56px',
+        background: 'rgba(28,28,26,0.97)',
+        borderBottom: '1px solid var(--border)',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 1rem',
+        backdropFilter: 'blur(8px)'
+      }}>
+        {/* Hamburger */}
+        <button
+          onClick={() => setOpen(o => !o)}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '8px', display: 'flex', flexDirection: 'column', gap: '5px', alignItems: 'center', justifyContent: 'center' }}
+          aria-label="Open menu"
+        >
+          <span style={{ display: 'block', width: '22px', height: '2px', background: open ? 'var(--gold-light)' : 'var(--bone)', borderRadius: '2px', transition: 'all 0.2s', transform: open ? 'rotate(45deg) translate(5px, 5px)' : 'none' }} />
+          <span style={{ display: 'block', width: '22px', height: '2px', background: open ? 'transparent' : 'var(--bone)', borderRadius: '2px', transition: 'all 0.2s' }} />
+          <span style={{ display: 'block', width: '22px', height: '2px', background: open ? 'var(--gold-light)' : 'var(--bone)', borderRadius: '2px', transition: 'all 0.2s', transform: open ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }} />
+        </button>
+
+        {/* Center â€” current tab name */}
+        <div style={{ fontFamily: 'Cinzel, serif', fontSize: '14px', letterSpacing: '3px', color: 'var(--gold-light)', textTransform: 'uppercase' }}>
+          {currentItem?.label || 'Sacred Rebellion'}
+        </div>
+
+        {/* Right â€” avatar */}
+        <div onClick={() => handleTabChange('profile')} style={{ cursor: 'pointer' }}>
+          {profile?.avatar_url
+            ? <img src={profile.avatar_url} alt="" style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--gold-dark)' }} />
+            : <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cinzel, serif', fontSize: '12px', color: 'var(--gold-light)', border: '1px solid var(--gold-dark)' }}>{initials}</div>
+          }
+        </div>
+      </header>
+
+      {/* Overlay */}
+      {open && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 150, backdropFilter: 'blur(2px)' }} />
+      )}
+
+      {/* Sidebar */}
+      <div
+        ref={sidebarRef}
+        style={{
+          position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 200,
+          width: '280px',
+          background: '#1a1a18',
+          borderRight: '1px solid var(--border)',
+          transform: open ? 'translateX(0)' : 'translateX(-100%)',
+          transition: 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+          display: 'flex', flexDirection: 'column',
+          overflowY: 'auto'
+        }}
+      >
+        {/* Sidebar header */}
+        <div style={{ padding: '1.5rem 1.25rem 1rem', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img src={logo} alt="SRB" style={{ width: '40px', height: '40px', borderRadius: '4px', objectFit: 'cover' }} />
+          <div>
+            <div style={{ fontFamily: 'Cinzel, serif', fontSize: '16px', color: 'var(--gold-light)', letterSpacing: '2px' }}>SRB</div>
+            <div style={{ fontSize: '10px', color: 'var(--charcoal-light)', letterSpacing: '2px', textTransform: 'uppercase' }}>Sacred Rebellion Barbell</div>
+          </div>
+        </div>
+
+        {/* Profile summary */}
+        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {profile?.avatar_url
+            ? <img src={profile.avatar_url} alt="" style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--gold-dark)', flexShrink: 0 }} />
+            : <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cinzel, serif', fontSize: '13px', color: 'var(--gold-light)', flexShrink: 0 }}>{initials}</div>
+          }
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: '14px', color: 'var(--bone)', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{profile?.name || user?.email}</div>
+            {profile?.membership_type && (
+              <div style={{ fontSize: '11px', color: 'var(--gold-dark)', letterSpacing: '1px', textTransform: 'uppercase' }}>{profile.membership_type}</div>
+            )}
+          </div>
+        </div>
+
+        {/* Nav items */}
+        <nav style={{ flex: 1, padding: '0.75rem 0' }}>
+          {/* Athlete items */}
+          <div style={{ padding: '0 0.75rem', marginBottom: '0.5rem' }}>
+            {visibleItems.filter(i => !i.coachOnly && !['workouts', 'schedule', 'nutrition'].includes(i.id)).map(item => (
+              <button
+                key={item.id}
+                onClick={() => handleTabChange(item.id)}
+                style={{
+                  width: '100%', display: 'flex', alignItems: 'center', gap: '12px',
+                  padding: '10px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer',
+                  background: tab === item.id ? 'rgba(200,169,106,0.12)' : 'transparent',
+                  borderLeft: tab === item.id ? '2px solid var(--gold)' : '2px solid transparent',
+                  color: tab === item.id ? 'var(--gold-light)' : 'var(--charcoal-light)',
+                  fontFamily: tab === item.id ? 'Cinzel, serif' : 'Lato, sans-serif',
+                  fontSize: '14px', letterSpacing: tab === item.id ? '1px' : '0',
+                  textAlign: 'left', transition: 'all 0.15s'
+                }}
+              >
+                <span style={{ fontSize: '18px', flexShrink: 0 }}>{item.icon}</span>
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Coach-only section */}
+          {isCoach && (
+            <>
+              <div style={{ padding: '0.5rem 1.25rem', fontSize: '10px', letterSpacing: '2px', color: 'var(--charcoal-light)', textTransform: 'uppercase', marginTop: '0.5rem' }}>
+                Coach Tools
+              </div>
+              <div style={{ padding: '0 0.75rem' }}>
+                {visibleItems.filter(i => i.coachOnly).map(item => (
+                  <button
+                    key={item.id}
+                    onClick={() => handleTabChange(item.id)}
+                    style={{
+                      width: '100%', display: 'flex', alignItems: 'center', gap: '12px',
+                      padding: '10px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer',
+                      background: tab === item.id ? 'rgba(162,92,107,0.12)' : 'transparent',
+                      borderLeft: tab === item.id ? '2px solid var(--rose)' : '2px solid transparent',
+                      color: tab === item.id ? 'var(--rose-light)' : 'var(--charcoal-light)',
+                      fontFamily: tab === item.id ? 'Cinzel, serif' : 'Lato, sans-serif',
+                      fontSize: '14px', letterSpacing: tab === item.id ? '1px' : '0',
+                      textAlign: 'left', transition: 'all 0.15s'
+                    }}
+                  >
+                    <span style={{ fontSize: '18px', flexShrink: 0 }}>{item.icon}</span>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </nav>
+
+        {/* Tagline + Sign out */}
+        <div style={{ padding: '1rem 1.25rem', borderTop: '1px solid var(--border)' }}>
+          <div style={{ fontSize: '10px', color: 'var(--charcoal-light)', fontStyle: 'italic', marginBottom: '12px', letterSpacing: '1px' }}>
+            Strength is ritual. Rebellion is sacred.
+          </div>
+          <button className="btn-ghost" onClick={onLogout} style={{ width: '100%', fontSize: '12px' }}>
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <nav className="bottom-nav" aria-label="Primary navigation">
+        {bottomItems.map(item => (
+          <button
+            key={item.id}
+            type="button"
+            className={`bottom-nav-item ${tab === item.id ? 'active' : ''}`}
+            onClick={() => handleTabChange(item.id)}
+          >
+            <span className="bottom-nav-icon" aria-hidden="true">{item.icon}</span>
+            <span>{item.label}</span>
+          </button>
+        ))}
+        <button
+          type="button"
+          className={`bottom-nav-item ${open ? 'active' : ''}`}
+          onClick={() => setOpen(value => !value)}
+          aria-expanded={open}
+        >
+          <span className="bottom-nav-icon bottom-nav-more" aria-hidden="true">â€¢â€¢â€¢</span>
+          <span>More</span>
+        </button>
+      </nav>
+
+      <style>{`
+        .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:140;height:74px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(28,28,26,.98);border-top:1px solid var(--border-strong);backdrop-filter:blur(12px)}
+        .bottom-nav-item{min-width:0;border:0;background:transparent;color:var(--charcoal-light);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:'Lato',sans-serif;font-size:11px;letter-spacing:0;cursor:pointer}
+        .bottom-nav-item.active{color:var(--gold-light)}
+        .bottom-nav-icon{height:25px;font-size:21px;line-height:25px;font-family:'Cinzel',serif}
+        .bottom-nav-more{letter-spacing:2px;font-size:18px}
+        .main{padding-bottom:112px!important}
+        @media(min-width:821px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,100%);border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:6px 6px 0 0}.bottom-nav-item{font-size:12px}}
+      `}</style>
+
+      {/* Spacers so content doesn't hide under fixed navigation */}
+      <div style={{ height: '56px' }} />
+    </>
+  )
+}
