@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../supabaseClient'
 
 const CADENCES = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', once: 'One time' }
-const START = { title: '', cadence: 'daily', points: 1, starts_on: '', ends_on: '' }
+const START = { title: '', notes: '', cadence: 'daily', points: 1, starts_on: '', ends_on: '' }
 const gymDate = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' }).format(new Date())
 
 function period(task, today) {
@@ -22,6 +22,7 @@ export default function Challenge({ isCoach, user }) {
   const [windowKey, setWindowKey] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [editing, setEditing] = useState(null)
   const [today, setToday] = useState(gymDate)
   useEffect(() => {
     const refreshDate = () => setToday(gymDate())
@@ -69,7 +70,7 @@ export default function Challenge({ isCoach, user }) {
     try {
       const { error } = await supabase.from('challenge_tasks').insert({ ...form, title: form.title.trim(), points: Number(form.points) })
       if (error) throw error
-      setWindowKey(keyOf(form)); setForm(current => ({ ...current, title: '' })); await load()
+      setWindowKey(keyOf(form)); setForm(current => ({ ...current, title: '', notes: '' })); await load()
     } catch (error) { setError(error.message) } finally { setBusy(false) }
   }
   const complete = async task => {
@@ -81,12 +82,33 @@ export default function Challenge({ isCoach, user }) {
     } catch (error) { setError(error.message) } finally { setBusy(false) }
   }
   const input = (field, label, type, options = {}) => <label>{label}<input required type={type} {...options} value={form[field]} onChange={e => setForm({ ...form, [field]: e.target.value })} /></label>
+  const editTask = task => isCoach && <button className="btn-ghost" onClick={() => setEditing(task)}>Edit Task</button>
+  const saveTask = async event => {
+    event.preventDefault()
+    setBusy(true); setError('')
+    try {
+      const { error } = await supabase.from('challenge_tasks').update({ title: editing.title.trim(), notes: editing.notes?.trim() || '', points: Number(editing.points) }).eq('id', editing.id).select('id').single()
+      if (error) throw error
+      setEditing(null)
+      await load()
+    } catch (error) { setError(error.message) } finally { setBusy(false) }
+  }
   return <section>
     <h2 className="section-title">Challenge</h2>
     {error && <div role="alert" className="auth-error">{error}</div>}
+    {isCoach && editing && <form className="panel field" onSubmit={saveTask}>
+      <h3>Edit Task</h3>
+      <label>Task name<input required maxLength={120} value={editing.title} onChange={e => setEditing({ ...editing, title: e.target.value })} /></label>
+      <label>Points<input required type="number" min="1" max="10000" value={editing.points} onChange={e => setEditing({ ...editing, points: e.target.value })} /></label>
+      <label>Notes<textarea maxLength={2000} value={editing.notes || ''} onChange={e => setEditing({ ...editing, notes: e.target.value })} /></label>
+      <p>This also updates points for athletes who already completed this task.</p>
+      <button className="btn-sm" disabled={busy}>Save Task</button>
+      <button type="button" className="btn-ghost" disabled={busy} onClick={() => setEditing(null)}>Cancel</button>
+    </form>}
     {isCoach && <details className="panel"><summary>Add Task</summary>
       <form className="field" onSubmit={save}>
         {input('title', 'Task name', 'text', { maxLength: 120 })}
+        <label>Notes<textarea maxLength={2000} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} /></label>
         <label>Repeats<select value={form.cadence} onChange={e => setForm({ ...form, cadence: e.target.value })}>
           {Object.entries(CADENCES).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
         </select></label>
@@ -107,15 +129,19 @@ export default function Challenge({ isCoach, user }) {
           const active = today >= t.starts_on && today <= t.ends_on
           return <div className="class-meta" key={t.id} style={{ flexWrap: 'wrap', marginBottom: 10 }}>
             <strong>{t.title}</strong><span>{CADENCES[t.cadence]} · {t.points} pts</span>
+            {editTask(t)}
             <button className="btn-sm" disabled={busy || completeNow || !active} onClick={() => complete(t)}>
               {completeNow ? 'Completed' : active ? 'Mark complete' : today < t.starts_on ? 'Upcoming' : 'Ended'}
             </button>
+            {t.notes && <div style={{ flexBasis: '100%', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{t.notes}</div>}
           </div>
         })}
       </div>
       {completedWeekly.length > 0 && <details className="panel" key={selected + '/' + period({ cadence: 'weekly' }, today)}>
         <summary>Completed This Week ({completedWeekly.length})</summary>
-        <ul>{completedWeekly.map(t => <li key={t.id}>{t.title} · {t.points} pts</li>)}</ul>
+        <ul>{completedWeekly.map(t => <li key={t.id}>{t.title} · {t.points} pts {editTask(t)}
+          {t.notes && <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{t.notes}</div>}
+        </li>)}</ul>
       </details>}
       <div className="panel"><h3>Leaderboard</h3>
         {!leaders.length ? <p>No points yet.</p> : <ol>
