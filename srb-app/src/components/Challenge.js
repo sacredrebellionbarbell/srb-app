@@ -22,7 +22,16 @@ export default function Challenge({ isCoach, user }) {
   const [windowKey, setWindowKey] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const today = gymDate()
+  const [today, setToday] = useState(gymDate)
+  useEffect(() => {
+    const refreshDate = () => setToday(gymDate())
+    const timer = window.setInterval(refreshDate, 1000)
+    document.addEventListener('visibilitychange', refreshDate)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refreshDate)
+    }
+  }, [])
   const load = useCallback(async () => {
     const [t, c] = await Promise.all([
       supabase.from('challenge_tasks').select('*').order('starts_on', { ascending: false }),
@@ -39,6 +48,10 @@ export default function Challenge({ isCoach, user }) {
     const [start, end] = key.split('/')
     return today >= start && today <= end
   }) || windows[0]
+  const isComplete = task => done.some(c => c.task_id === task.id && c.period_start === period(task, today))
+  const selectedTasks = tasks.filter(t => keyOf(t) === selected)
+  const completedWeekly = selectedTasks.filter(t => t.cadence === 'weekly' && isComplete(t))
+  const visibleTasks = selectedTasks.filter(t => !completedWeekly.includes(t))
   useEffect(() => {
     if (!selected) return
     let active = true
@@ -88,8 +101,9 @@ export default function Challenge({ isCoach, user }) {
         {windows.map(key => <option key={key} value={key}>{key.replace('/', ' to ')}</option>)}
       </select></label></div>
       <div className="panel"><h3>Tasks</h3>
-        {tasks.filter(t => keyOf(t) === selected).map(t => {
-          const completeNow = done.some(c => c.task_id === t.id && c.period_start === period(t, today))
+        {!visibleTasks.length && <p>No remaining tasks.</p>}
+        {visibleTasks.map(t => {
+          const completeNow = isComplete(t)
           const active = today >= t.starts_on && today <= t.ends_on
           return <div className="class-meta" key={t.id} style={{ flexWrap: 'wrap', marginBottom: 10 }}>
             <strong>{t.title}</strong><span>{CADENCES[t.cadence]} · {t.points} pts</span>
@@ -99,6 +113,10 @@ export default function Challenge({ isCoach, user }) {
           </div>
         })}
       </div>
+      {completedWeekly.length > 0 && <details className="panel" key={selected + '/' + period({ cadence: 'weekly' }, today)}>
+        <summary>Completed This Week ({completedWeekly.length})</summary>
+        <ul>{completedWeekly.map(t => <li key={t.id}>{t.title} · {t.points} pts</li>)}</ul>
+      </details>}
       <div className="panel"><h3>Leaderboard</h3>
         {!leaders.length ? <p>No points yet.</p> : <ol>
           {leaders.map(row => <li key={row.athlete_id}>{row.athlete_name}{row.athlete_id === user.id ? ' (you)' : ''}: <strong>{row.points} pts</strong></li>)}
