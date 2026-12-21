@@ -122,6 +122,11 @@ export default function Challenge({ isCoach, user }) {
       <div className="field"><label>Challenge dates<select value={selected} onChange={e => { setLeaders([]); setWindowKey(e.target.value) }}>
         {windows.map(key => <option key={key} value={key}>{key.replace('/', ' to ')}</option>)}
       </select></label></div>
+      <div className="panel"><h3>Leaderboard</h3>
+        {!leaders.length ? <p>No points yet.</p> : <ol>
+          {leaders.map(row => <li key={row.athlete_id}>{row.athlete_name}{row.athlete_id === user.id ? ' (you)' : ''}: <strong>{row.points} pts</strong></li>)}
+        </ol>}
+      </div>
       <div className="panel"><h3>Tasks</h3>
         {!visibleTasks.length && <p>No remaining tasks.</p>}
         {visibleTasks.map(t => {
@@ -143,11 +148,6 @@ export default function Challenge({ isCoach, user }) {
           {t.notes && <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{t.notes}</div>}
         </li>)}</ul>
       </details>}
-      <div className="panel"><h3>Leaderboard</h3>
-        {!leaders.length ? <p>No points yet.</p> : <ol>
-          {leaders.map(row => <li key={row.athlete_id}>{row.athlete_name}{row.athlete_id === user.id ? ' (you)' : ''}: <strong>{row.points} pts</strong></li>)}
-        </ol>}
-      </div>
     </>}
   </section>
 }

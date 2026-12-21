@@ -34,7 +34,7 @@ const COACH_TABS = new Set(['command', 'open-gym-tools', 'planner', 'post', 'pho
 function getSavedTab() {
   try {
     const savedTab = window.localStorage.getItem(LAST_TAB_KEY)
-    return savedTab !== 'schedule' && APP_TABS.has(savedTab) ? savedTab : 'workouts'
+    return APP_TABS.has(savedTab) ? savedTab : 'workouts'
   } catch {
     return 'workouts'
   }
@@ -152,8 +152,8 @@ function AppMain() {
       <main className="main">
         <AthleteMomentum user={session.user} profile={profile} />
         {tab === 'command' && isCoach && <CommandCenter user={session.user} />}
-        {(tab === 'workouts' || tab === 'schedule') && <Schedule user={session.user} profile={profile}
-          renderWorkout={(date, track) => <Workouts user={session.user} profile={profile} trainingDate={date} classTrack={track} />} />}
+        {tab === 'workouts' && <Workouts user={session.user} profile={profile} />}
+        {tab === 'schedule' && <Schedule user={session.user} profile={profile} />}
         {tab === 'open-gym-tools' && isCoach && <Schedule user={session.user} profile={profile} manageOpenGym />}
         {tab === 'challenge' && (isCoach || hasClassAccess(profile)
           ? <Challenge user={session.user} isCoach={isCoach} />

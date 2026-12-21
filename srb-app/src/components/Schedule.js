@@ -668,7 +668,7 @@ export default function Schedule({ user, profile, renderWorkout, manageOpenGym =
 
   const dateStrip = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(currentDate)
-    date.setDate(date.getDate() + index - 3)
+    date.setDate(date.getDate() + index - date.getDay())
     return date
   })
 
@@ -684,7 +684,7 @@ export default function Schedule({ user, profile, renderWorkout, manageOpenGym =
 
       {!manageOpenGym && <div className="schedule-tabs" role="tablist" aria-label="Schedule views">
         <button className={scheduleView === 'schedule' ? 'active' : ''} onClick={() => setScheduleView('schedule')}>Schedule</button>
-        <button className={scheduleView === 'signups' ? 'active' : ''} onClick={() => setScheduleView('signups')}>My Signups</button>
+        <button className={scheduleView === 'signups' ? 'active' : ''} onClick={() => setScheduleView('signups')}>Reservations</button>
       </div>}
 
       <div className="schedule-week-strip">
@@ -887,7 +887,12 @@ function ScheduleStyles() {
       .schedule-class-card.reserved::before{background:var(--moss-light)}
       .schedule-class-card.reserved::after{content:'Reserved';position:absolute;top:0;left:0;background:var(--moss);color:#fff;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px}
       .schedule-class-card.reserved{padding-top:1.8rem}
-      .schedule-class-card .class-card-header{align-items:center}.schedule-class-card .class-title{font-size:22px}
+      .schedule-class-card .class-card-header{align-items:center}.schedule-class-card .class-title{font-size:22px;letter-spacing:0}
+      .schedule-class-card .class-time{font-size:18px;font-weight:700;white-space:nowrap}
+      .schedule-class-card .class-time small{display:block;font-size:15px;font-weight:400}
+      .schedule-class-card .class-card-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+      .schedule-class-card .class-title{overflow-wrap:anywhere}
+      @media(max-width:420px){.schedule-class-card .class-card-header{grid-template-columns:auto minmax(0,1fr)}.schedule-class-card .class-card-header>div:last-child{grid-column:1/-1}.schedule-week-strip{grid-template-columns:22px repeat(7,minmax(0,1fr)) 22px!important}.schedule-week-arrow{width:22px!important}}
       .schedule-signup-button{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold-light);font-size:32px;line-height:1;cursor:pointer}
       .schedule-signup-button:disabled{opacity:.45;cursor:not-allowed;font-size:11px}
       .coach-track-select{display:inline-flex;align-items:center;gap:7px;color:var(--charcoal-light);font-size:11px;text-transform:uppercase;letter-spacing:1px}
@@ -908,6 +913,7 @@ function OneTimeClassCard({ cls, user, isCoach, allMembers, onSignup, onUnsignup
   return (
     <div className={`class-card schedule-class-card ${isSignedUp ? 'reserved' : ''}`}>
       <div className="class-card-header">
+        <div className="class-time">{gymTimeLabel(dt)}<small>{cls.duration_minutes} min</small></div>
         <div className="class-title">{cls.title}</div>
         <div style={{ display: 'flex', gap: '8px' }}>
           {isSignedUp ? (
@@ -922,8 +928,6 @@ function OneTimeClassCard({ cls, user, isCoach, allMembers, onSignup, onUnsignup
         </div>
       </div>
       <div className="class-meta">
-        <span>{gymTimeLabel(dt)}</span>
-        <span>{cls.duration_minutes} min</span>
         {isCoach
           ? <CoachTrackSelect track={cls.track} onChange={onTrackChange} />
           : <ClassTrackBadge track={cls.track} />}
@@ -945,6 +949,7 @@ function RecurringClassCard({ cls, user, isCoach, allMembers, onSignup, onUnsign
   return (
     <div className={`class-card schedule-class-card ${isSignedUp ? 'reserved' : ''}`}>
       <div className="class-card-header">
+        <div className="class-time">{cls.recurrence_time}<small>{cls.duration_minutes} min</small></div>
         <div>
           <div className="class-title">{cls.title}</div>
           <div style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-dark)', marginTop: '4px' }}>
@@ -964,8 +969,6 @@ function RecurringClassCard({ cls, user, isCoach, allMembers, onSignup, onUnsign
         </div>
       </div>
       <div className="class-meta">
-        <span>{cls.recurrence_time || '—'}</span>
-        <span>{cls.duration_minutes} min</span>
         <span style={{ color: 'var(--gold)', fontSize: '11px' }}>Recurring</span>
         {isCoach
           ? <CoachTrackSelect track={cls.track} onChange={onTrackChange} />
