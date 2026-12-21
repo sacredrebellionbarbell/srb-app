@@ -429,7 +429,11 @@ export default function Workouts({ user, profile, trainingDate, classTrack }) {
         .upsert(setPayload, { onConflict: 'set_id,athlete_id' })
         .select('*')
       if (error) { showToast('Error: ' + error.message); return false }
-      savedSetLogs = data || setPayload
+      if (data?.length !== setPayload.length) {
+        showToast('Could not verify all sets were saved. Please try again.')
+        return false
+      }
+      savedSetLogs = data
     }
 
     const hasSectionLog = sectionLog.score != null || sectionLog.rounds != null || sectionLog.reps != null || sectionLog.notes

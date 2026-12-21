@@ -152,7 +152,8 @@ export default function PrepareModal({ workout, movements, user, onClose }) {
     // Check set_logs first (most accurate — has per-set reps)
     matchingSetLogs.forEach(sl => {
       const w = xWeight(sl.value)
-      const r = xReps(sl.sets?.reps)
+      const actual = sl.value?.match(/×\s*(\d+) reps\b/i)
+      const r = actual ? Number(actual[1]) : xReps(sl.sets?.reps)
       if (w) { const e = epley(w, r); if (e > best) best = e }
     })
 
