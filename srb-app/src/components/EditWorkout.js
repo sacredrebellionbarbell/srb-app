@@ -23,6 +23,21 @@ export default function EditWorkout({ workout, onSaved, onClose }) {
   const [secs, setSecs] = useState([])
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState('')
+  const [shift, setShift] = useState(false)
+  const [endDate, setEndDate] = useState('')
+  const [preview, setPreview] = useState(null)
+  const shiftDates = async () => {
+    setLoading(true); setErr('')
+    try {
+      const { data, error } = await supabase.rpc('shift_workout_dates', {
+        anchor: String(workout.id), original_date: workout.date, end_date: endDate, target_date: date, preview
+      })
+      if (error) throw error
+      if (preview) onSaved()
+      else setPreview(data)
+    } catch (error) { setErr(error.message); setPreview(null) }
+    finally { setLoading(false) }
+  }
 
   useEffect(() => {
     const loadSections = async () => {
@@ -129,8 +144,16 @@ export default function EditWorkout({ workout, onSaved, onClose }) {
           {err && <p className="auth-error">{err}</p>}
           <div className="two-col">
             <div className="field"><label>Title</label><input type="text" value={title} onChange={e => setTitle(e.target.value)} /></div>
-            <div className="field"><label>Date</label><input type="date" value={date} onChange={e => setDate(e.target.value)} /></div>
+            <div className="field"><label>Date</label><input type="date" value={date} disabled={loading} onChange={e => { setDate(e.target.value); setPreview(null) }} /></div>
           </div>
+          {!workout.private_track_id && !workout.assigned_athlete_id && <label>
+            <input type="checkbox" checked={shift} disabled={loading} onChange={e => { setShift(e.target.checked); setPreview(null) }} /> Shift remaining workouts on this track
+          </label>}
+          {shift && <div className="panel">
+            <p>{workout.track}: move dates only. Other edits in this window will not be saved.</p>
+            <label>Original cycle end date<input type="date" min={workout.date} value={endDate} disabled={loading} onChange={e => { setEndDate(e.target.value); setPreview(null) }} /></label>
+            {preview && <><h3>{preview.length} workouts</h3><ul>{preview.map(row => <li key={row.id}>{row.title}: {row.date} to {row.new_date}{row.conflict ? ' (date conflict)' : ''}</li>)}</ul></>}
+          </div>}
           <div className="field">
             <label>Track</label>
             <select value={track} onChange={e => setTrack(e.target.value)}>{TRACKS.map(t => <option key={t} value={t}>{t}</option>)}</select>
@@ -217,7 +240,7 @@ export default function EditWorkout({ workout, onSaved, onClose }) {
           ))}
           <button className="btn-add-sec" onClick={addSec}>+ Add Section</button>
           <div style={{ marginTop: '1.5rem', display: 'flex', gap: '10px' }}>
-            <button className="btn-primary" onClick={save} disabled={loading}>{loading ? 'Saving...' : 'Save Changes'}</button>
+            <button className="btn-primary" onClick={shift ? shiftDates : save} disabled={loading || (shift && (!endDate || !date || date === workout.date || preview?.some(row => row.conflict)))}>{loading ? 'Working...' : shift ? preview ? 'Confirm Date Shift' : 'Preview Date Shift' : 'Save Changes'}</button>
             <button className="btn-ghost" onClick={onClose} style={{ flex: 'none', width: 'auto', padding: '10px 20px' }}>Cancel</button>
           </div>
         </div>
