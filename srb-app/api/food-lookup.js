@@ -82,7 +82,7 @@ async function safeJson(response) {
   try {
     return JSON.parse(body)
   } catch (error) {
-    console.warn('Food provider returned a non-JSON response:', response.url, response.status)
+    console.warn('Food provider returned a non-JSON response:', response.status)
     return null
   }
 }
@@ -145,10 +145,23 @@ export default async function handler(req, res) {
     }
 
     if (query.length < 2) return res.status(400).json({ error: 'Enter at least two letters.' })
+    if (req.query.source !== 'restaurant') {
+      if (!process.env.USDA_API_KEY) return res.status(503).json({ error: 'USDA search is not configured. You can enter food manually.' })
+      const response = await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?api_key=' + encodeURIComponent(process.env.USDA_API_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: /^2\s*%\s*milk$/i.test(query) ? 'milk reduced fat 2% milkfat' : query, pageSize: 12 }),
+        signal: AbortSignal.timeout(8000)
+      })
+      const data = response.ok ? await safeJson(response) : null
+      if (!Array.isArray(data?.foods)) return res.status(502).json({ error: 'USDA search is temporarily unavailable. Try again or enter food manually.' })
+      return res.status(200).json({ foods: data.foods.map(usdaFood) })
+    }
     const curated = curatedMatches(query)
     if (curated.length) return res.status(200).json({ foods: curated })
     const cleanQuery = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
     const queryTokens = cleanQuery.split(' ').filter(token => token.length > 1)
+    if (!queryTokens.length) return res.status(200).json({ foods: [] })
     const { data: restaurantRows } = await auth.client.from('restaurant_foods')
       .select('id, restaurant_name, food_name, serving_amount, serving_unit, serving_label, calories, protein, carbs, fat')
       .or(queryTokens.flatMap(token => [`restaurant_name.ilike.%${token}%`, `food_name.ilike.%${token}%`]).join(','))
@@ -160,26 +173,9 @@ export default async function handler(req, res) {
       })
       .slice(0, 20)
       .map(restaurantFood)
-    if (restaurantFoods.length) return res.status(200).json({ foods: restaurantFoods })
-    if (process.env.USDA_API_KEY) {
-      const response = await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?api_key=' + encodeURIComponent(process.env.USDA_API_KEY), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, pageSize: 12 })
-      })
-      if (response.ok) {
-        const data = await safeJson(response)
-        if (data?.foods?.length) return res.status(200).json({ foods: data.foods.map(usdaFood) })
-      }
-    }
-
-    const response = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=12`)
-    if (!response.ok) return res.status(200).json({ foods: [] })
-    const data = await safeJson(response)
-    if (!data) return res.status(200).json({ foods: [] })
-    return res.status(200).json({ foods: (data.products || []).filter(p => p.product_name).map(offProduct) })
+    return res.status(200).json({ foods: restaurantFoods })
   } catch (error) {
-    console.error('Food lookup error:', error)
+    console.error('Food lookup error:', error.name)
     return res.status(500).json({ error: 'Food search is temporarily unavailable.' })
   }
 }

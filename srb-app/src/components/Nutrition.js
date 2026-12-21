@@ -421,12 +421,12 @@ function AddFoodModal({ onClose, onConfirm }) {
 
   const search = event => {
     event.preventDefault()
-    lookup(`/api/food-lookup?q=${encodeURIComponent(query)}`)
+    lookup(`/api/food-lookup?q=${encodeURIComponent(query)}${mode === 'restaurant-search' ? '&source=restaurant' : ''}`)
   }
 
   const restaurantImported = async (name, count) => {
-    setMode('search'); setQuery(name); setNotice(`${count} ${name} menu items are now searchable for everyone.`)
-    await lookup(`/api/food-lookup?q=${encodeURIComponent(name)}`)
+    setMode('restaurant-search'); setQuery(name); setNotice(`${count} ${name} menu items added to the Restaurant Library.`)
+    await lookup(`/api/food-lookup?q=${encodeURIComponent(name)}&source=restaurant`)
   }
 
   const chooseSearchFood = food => onConfirm([foodDraft({ ...food, food_name: [food.brand, food.name].filter(Boolean).join(' '), source: 'search', meal: 'Meal' })])
@@ -502,7 +502,8 @@ function AddFoodModal({ onClose, onConfirm }) {
           {mode === 'choices' && <div className="nutrition-add-choices">
             <button onClick={() => setMode('manual')}><span>+</span><strong>Add Food</strong><small>Enter nutrition from a label or recipe</small></button>
             <label><span>▣</span><strong>Upload Photo of Meal</strong><small>Get an editable AI estimate</small><input type="file" accept="image/*" capture="environment" onChange={photoSelected} /></label>
-            <button onClick={() => setMode('search')}><span>⌕</span><strong>Search / Enter Food</strong><small>Search USDA and packaged foods</small></button>
+            <button onClick={() => { setResults([]); setSearchAttempted(false); setMode('search') }}><span>⌕</span><strong>Search USDA</strong><small>USDA FoodData Central</small></button>
+            <button onClick={() => { setResults([]); setSearchAttempted(false); setMode('restaurant-search') }}><span>≡</span><strong>Restaurant Library</strong></button>
             <button onClick={() => setMode('barcode')}><span>▥</span><strong>Scan Barcode</strong><small>Look up a packaged food</small></button>
             <button onClick={() => setMode('restaurant')}><span>≡</span><strong>Import Restaurant Menu</strong><small>Upload a nutrition PDF or official website</small></button>
           </div>}
@@ -522,7 +523,8 @@ function AddFoodModal({ onClose, onConfirm }) {
             <button className="btn-primary" disabled={!manual.food_name.trim()} onClick={() => onConfirm([foodDraft(manual)])}>Review Food</button>
           </div>}
 
-          {mode === 'search' && <div>
+          {(mode === 'search' || mode === 'restaurant-search') && <div>
+            <h3>{mode === 'search' ? 'Search USDA' : 'Restaurant Library'}</h3>
             <form className="nutrition-search" onSubmit={search}><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search chicken, yogurt, cereal..." /><button type="submit" className="btn-sm" disabled={busy || query.trim().length < 2}>{busy ? 'Searching...' : 'Search'}</button></form>
             <div className="nutrition-search-results">{results.map((food, index) => <button key={`${food.id}-${index}`} onClick={() => chooseSearchFood(food)}><strong>{food.name}</strong><small>{food.brand && `${food.brand} · `}{rounded(food.calories)} cal per {food.servingLabel || '100 g'}</small></button>)}</div>
             {searchAttempted && !busy && !error && !results.length && <div className="nutrition-search-empty">No foods found. Try a shorter name or enter it manually.</div>}
