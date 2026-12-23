@@ -38,7 +38,7 @@ export default function SectionLogModal({ section, workout, userId, onClose, onS
       reps: set.reps || '',
       load: set.load || '',
       rpe: set.rpe || '',
-      value: actual ? actual[1] : saved,
+      value: actual ? actual[1] : saved === 'Miss' && strength ? '' : saved,
       actualReps: actual ? actual[2] : '',
       made: !isMissValue(existing?.value)
     }
@@ -72,7 +72,11 @@ export default function SectionLogModal({ section, workout, userId, onClose, onS
       notes: notes.trim() || null
     }
     try {
-      const ok = await onSave({ rows: rows.map(row => strength && row.actualReps !== '' ? { ...row, value: `${row.value.trim()} × ${Number(row.actualReps)} reps` } : row), sectionLog })
+      const ok = await onSave({ rows: rows.map(row => {
+        if (!strength) return row
+        if (!row.value.trim() && !row.made) return { ...row, value: 'Miss' }
+        return row.actualReps !== '' ? { ...row, value: `${row.value.trim()} × ${Number(row.actualReps)} reps` } : row
+      }), sectionLog })
       if (!ok) setSaveError('The log did not finish saving. Check the result and try again.')
     } catch (error) { setSaveError(error.message) } finally { setSaving(false) }
   }
@@ -89,6 +93,7 @@ export default function SectionLogModal({ section, workout, userId, onClose, onS
           <button className="modal-close" onClick={onClose}>×</button>
         </div>
         <div className="modal-body">
+          {strength && <p className="modal-sub">Enter your sets, then tap Save Strength once. Mark only missed sets.</p>}
           {section.notes && <p className="section-log-prescription">{section.notes}</p>}
 
           {movements.map(movement => {
@@ -118,8 +123,8 @@ export default function SectionLogModal({ section, workout, userId, onClose, onS
                     </div>
                     <button className="copy-down" type="button" onClick={() => copyDown(row)} disabled={index === movementRows.length - 1 || !row.value.trim()} title="Copy to sets below">↓</button>
                     <div className="made-miss-control">
-                      <button type="button" className={row.made ? 'made active' : 'made'} onClick={() => updateRow(row.setId, { made: true })}>Made</button>
-                      <button type="button" className={!row.made ? 'miss active' : 'miss'} onClick={() => updateRow(row.setId, { made: false })}>Miss</button>
+                      {!strength && <button type="button" className={row.made ? 'made active' : 'made'} onClick={() => updateRow(row.setId, { made: true })}>Made</button>}
+                      <button type="button" aria-pressed={!row.made} className={!row.made ? 'miss active' : 'miss'} onClick={() => updateRow(row.setId, { made: strength ? !row.made : false })}>{strength && !row.made ? 'Missed' : 'Miss'}</button>
                     </div>
                   </div>
                 ))}
