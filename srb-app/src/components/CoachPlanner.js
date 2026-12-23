@@ -47,6 +47,9 @@ export default function CoachPlanner({ setTab }) {
   const [loading, setLoading] = useState(true)
   const [draggedId, setDraggedId] = useState(null)
   const [toast, setToast] = useState(null)
+  const [moveId, setMoveId] = useState(null)
+  const [destination, setDestination] = useState('')
+  const [moving, setMoving] = useState(false)
 
   const days = useMemo(() => Array.from({ length: 7 }, (_, index) => addDays(weekStart, index)), [weekStart])
   const weekEnd = days[6]
@@ -71,16 +74,23 @@ export default function CoachPlanner({ setTab }) {
 
   const moveWorkout = async (workoutId, date) => {
     const original = workouts.find(workout => workout.id === workoutId)
-    if (!original || original.date === date) return
-
-    setWorkouts(current => current.map(workout => workout.id === workoutId ? { ...workout, date } : workout))
-    const { error } = await supabase.from('workouts').update({ date }).eq('id', workoutId)
-    if (error) {
-      setWorkouts(current => current.map(workout => workout.id === workoutId ? { ...workout, date: original.date } : workout))
-      setToast(`Could not move workout: ${error.message}`)
-      return
-    }
+    if (!original || !date || original.date === date || moving) return
+    setMoving(true)
+    try {
+      const { data: occupied, error: lookupError } = await supabase.from('workouts')
+        .select('id').eq('date', date).neq('id', workoutId)
+        .filter('track', original.track == null ? 'is' : 'eq', original.track).limit(1)
+      if (lookupError) throw lookupError
+      if (occupied.length && !window.confirm('This track already has a workout on that date. Move it there anyway?')) return
+      const { error } = await supabase.from('workouts').update({ date }).eq('id', workoutId)
+        .eq('date', original.date).select('id').single()
+      if (error) throw error
+      setMoveId(null)
+      if (date < toISO(weekStart) || date > toISO(weekEnd)) setWeekStart(startOfWeek(new Date(date + 'T12:00:00')))
+      else await fetchWeek()
     setToast(`Workout moved to ${new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}`)
+    } catch (error) { setToast(`Could not move workout: ${error.message}`) }
+    finally { setMoving(false) }
   }
 
   return (
@@ -99,6 +109,12 @@ export default function CoachPlanner({ setTab }) {
           <button className="btn-ghost" onClick={() => setWeekStart(startOfWeek(addDays(weekStart, 7)))} aria-label="Next week">›</button>
         </div>
       </div>
+      {moveId !== null && <form className="panel field" onSubmit={event => { event.preventDefault(); moveWorkout(moveId, destination) }}>
+        <h3>Move {workouts.find(workout => workout.id === moveId)?.title}</h3>
+        <label>New date<input required type="date" value={destination} onChange={event => setDestination(event.target.value)} disabled={moving} /></label>
+        <button className="btn-sm" disabled={moving || !destination}>Move Workout</button>
+        <button type="button" className="btn-ghost" disabled={moving} onClick={() => setMoveId(null)}>Cancel</button>
+      </form>}
 
       {loading ? <div className="loading">Loading programming...</div> : (
         <div className="planner-week">
@@ -129,6 +145,7 @@ export default function CoachPlanner({ setTab }) {
                       <div className="planner-track">{workout.track || 'All Tracks'}</div>
                       <h3>{workout.title}</h3>
                       {workoutPreview(workout).map((movement, index) => <p key={`${movement}-${index}`}>{movement}</p>)}
+                      <button className="btn-ghost" disabled={moving} onClick={() => { setMoveId(workout.id); setDestination(workout.date) }}>Move to Date</button>
                     </article>
                   ))}
                   {dayWorkouts.length === 0 && <div className="planner-empty">Drop workout here</div>}
