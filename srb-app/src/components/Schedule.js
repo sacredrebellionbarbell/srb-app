@@ -5,6 +5,7 @@ import AthletePanel from './AthletePanel'
 import { notifyCoach } from '../utils/notifyCoach'
 import {
   FREE_TRIAL_CLASS_LIMIT,
+  FREE_TRIAL_DURATION_DAYS,
   hasClassAccess,
   hasOpenGymAccess,
   hasActiveFreeTrial,
@@ -787,7 +788,7 @@ export default function Schedule({ user, profile, renderWorkout, manageOpenGym =
         <div className="panel" style={{ marginBottom: '1rem' }}>
           <div className="panel-title">Free Trial</div>
           <p style={{ fontSize: '14px', color: 'var(--charcoal-light)', lineHeight: 1.6, margin: 0 }}>
-            {Math.min(trialUses, FREE_TRIAL_CLASS_LIMIT)} of {FREE_TRIAL_CLASS_LIMIT} trial classes used. Free trials include classes only and expire 10 days after signup; programming and open gym unlock with membership.
+            {Math.min(trialUses, FREE_TRIAL_CLASS_LIMIT)} of {FREE_TRIAL_CLASS_LIMIT} trial classes used. Free trials include classes only and expire {FREE_TRIAL_DURATION_DAYS} days after signup; programming and open gym unlock with membership.
           </p>
           {(trialExpired || trialUses >= FREE_TRIAL_CLASS_LIMIT) && (
             <p style={{ fontSize: '14px', color: 'var(--gold-light)', lineHeight: 1.6, margin: '10px 0 0' }}>
