@@ -1,5 +1,5 @@
 export const FREE_TRIAL_CLASS_LIMIT = 3
-export const FREE_TRIAL_DURATION_DAYS = 10
+export const FREE_TRIAL_DURATION_DAYS = 14
 
 export const MEMBERSHIP_TYPES = [
   'Free Trial',
