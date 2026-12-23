@@ -26,11 +26,12 @@ export default function EditWorkout({ workout, onSaved, onClose }) {
   const [shift, setShift] = useState(false)
   const [endDate, setEndDate] = useState('')
   const [preview, setPreview] = useState(null)
+  const [keepMwf, setKeepMwf] = useState(true)
   const shiftDates = async () => {
     setLoading(true); setErr('')
     try {
-      const { data, error } = await supabase.rpc('shift_workout_dates', {
-        anchor: String(workout.id), original_date: workout.date, end_date: endDate, target_date: date, preview
+      const { data, error } = await supabase.rpc('shift_workout_dates_v2', {
+        anchor: String(workout.id), original_date: workout.date, end_date: endDate, target_date: date, preview, keep_mwf: keepMwf
       })
       if (error) throw error
       if (preview) onSaved()
@@ -152,6 +153,7 @@ export default function EditWorkout({ workout, onSaved, onClose }) {
           {shift && <div className="panel">
             <p>{workout.track}: move dates only. Other edits in this window will not be saved.</p>
             <label>Original cycle end date<input type="date" min={workout.date} value={endDate} disabled={loading} onChange={e => { setEndDate(e.target.value); setPreview(null) }} /></label>
+            <label><input type="checkbox" checked={keepMwf} disabled={loading} onChange={e => { setKeepMwf(e.target.checked); setPreview(null) }} /> Use Monday, Wednesday, and Friday slots</label>
             {preview && <><h3>{preview.length} workouts</h3><ul>{preview.map(row => <li key={row.id}>{row.title}: {row.date} to {row.new_date}{row.conflict ? ' (date conflict)' : ''}</li>)}</ul></>}
           </div>}
           <div className="field">
