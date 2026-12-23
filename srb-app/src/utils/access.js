@@ -58,9 +58,7 @@ export function isFreeTrialExpired(profile, now = new Date()) {
   if (!isFreeTrial(profile)) return false
   const startedAt = profile?.trial_started_at || profile?.created_at
   if (!startedAt) return false
-  const expiresAt = new Date(startedAt)
-  expiresAt.setDate(expiresAt.getDate() + FREE_TRIAL_DURATION_DAYS)
-  return now >= expiresAt
+  return now.getTime() >= new Date(startedAt).getTime() + FREE_TRIAL_DURATION_DAYS * 86400000
 }
 
 export function hasActiveFreeTrial(profile, now = new Date()) {
