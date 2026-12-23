@@ -47,6 +47,8 @@ export default async function handler(req, res) {
   }
 
   const supabase = createClient(supabaseUrl, serviceRoleKey)
+  const { error: trialError } = await supabase.rpc('expire_free_trials')
+  if (trialError) console.error('Trial cleanup failed:', trialError.message)
   const coachId = await getHighFiveCoachId(supabase)
 
   if (!coachId) {
